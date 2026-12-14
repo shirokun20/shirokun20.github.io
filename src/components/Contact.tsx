@@ -77,7 +77,7 @@ const Contact: React.FC = () => {
             </button>
             <div>
               <h3>Support Open Source</h3>
-              <p>Tap or click the QRIS code to enlarge, or support Kuron work on Patreon.</p>
+              <p>Tap or click the QRIS code to enlarge, or support Kuron work on Patreon or Trakteer.</p>
               <a
                 className="editorial-link"
                 href="https://www.patreon.com/cw/Kuron_Mobile"
@@ -85,6 +85,14 @@ const Contact: React.FC = () => {
                 rel="noopener noreferrer"
               >
                 Support on Patreon -&gt;
+              </a>
+              <a
+                className="editorial-link"
+                href="https://trakteer.id/shirokun20"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Support on Trakteer -&gt;
               </a>
             </div>
           </div>
