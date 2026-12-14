@@ -3,13 +3,17 @@ import { flushSync } from 'react-dom';
 import ThemeToggle from './ThemeToggle';
 import { navigateToSection, prefersReducedMotion, trackTransientAnimation } from '../utils/motion';
 
+interface HeaderProps {
+  onOpenCv: (trigger: HTMLElement | null) => void;
+}
+
 const NAV_ITEMS = [
   { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ] as const;
 
-const Header: React.FC = () => {
+const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
@@ -137,26 +141,26 @@ const Header: React.FC = () => {
               </a>
             ))}
             <ThemeToggle />
-            <a
+            <button
+              type="button"
               className="nav-cv"
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              id="header-cv-btn"
+              onClick={(e) => onOpenCv(e.currentTarget)}
             >
               CV
-            </a>
+            </button>
           </nav>
 
           <div className="nav-mobile-actions">
             <ThemeToggle />
-            <a
+            <button
+              type="button"
               className="nav-cv"
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              id="mobile-header-cv-btn"
+              onClick={(e) => onOpenCv(e.currentTarget)}
             >
               CV
-            </a>
+            </button>
             <button
               ref={mobileMenuBtnRef}
               type="button"
@@ -190,14 +194,17 @@ const Header: React.FC = () => {
               </li>
             ))}
             <li>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
+              <button
+                type="button"
+                className="mobile-drawer-cv-btn"
+                id="mobile-drawer-cv-btn"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCv(mobileMenuBtnRef.current);
+                }}
               >
-                Public CV (PDF) <span>PDF</span>
-              </a>
+                View CV <span>CV</span>
+              </button>
             </li>
           </ul>
         </nav>

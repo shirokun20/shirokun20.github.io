@@ -1,7 +1,11 @@
 import React, { useCallback, useRef, useState } from 'react';
 import QrisDialog from './QrisDialog';
 
-const Contact: React.FC = () => {
+interface ContactProps {
+  onOpenCv: (trigger: HTMLElement | null) => void;
+}
+
+const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
   const [qrisOpen, setQrisOpen] = useState(false);
   const qrisTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -46,15 +50,15 @@ const Contact: React.FC = () => {
               <span className="contact-k">GitHub</span>
               <span className="contact-v">github.com/shirokun20</span>
             </a>
-            <a
-              className="contact-row"
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              className="contact-row contact-row--btn"
+              id="contact-cv-btn"
+              onClick={(e) => onOpenCv(e.currentTarget)}
             >
-              <span className="contact-k">Public CV</span>
-              <span className="contact-v">resume.pdf</span>
-            </a>
+              <span className="contact-k">Curriculum Vitae</span>
+              <span className="contact-v">View &amp; Print CV</span>
+            </button>
           </div>
 
           <div className="support-slab">

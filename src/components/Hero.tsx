@@ -11,7 +11,11 @@ const CLOUD_SPECS = [
   { selector: '.pixel-cloud--near-1', dx: 140, duration: 11000 },
 ] as const;
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenCv: (trigger: HTMLElement | null) => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
   const heroRef = useRef<HTMLElement>(null);
   const dioramaRef = useRef<HTMLDivElement>(null);
   const workCtaRef = useRef<HTMLAnchorElement>(null);
@@ -491,14 +495,14 @@ const Hero: React.FC = () => {
                 </a>
               </span>
 
-              <a
+              <button
+                type="button"
                 className="btn-secondary"
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                id="hero-cv-btn"
+                onClick={(e) => onOpenCv(e.currentTarget)}
               >
-                <span>Download Public CV</span>
-              </a>
+                <span>View CV</span>
+              </button>
             </div>
           </div>
 

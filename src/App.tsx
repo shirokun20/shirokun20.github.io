@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ThemeProvider } from './contexts/ThemeProvider';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -6,9 +6,21 @@ import Projects from './components/Projects';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CvDialog from './components/CvDialog';
 import { prefersReducedMotion, trackTransientAnimation } from './utils/motion';
 
 function App() {
+  const [cvOpen, setCvOpen] = useState(false);
+  const cvTriggerRef = useRef<HTMLElement | null>(null);
+
+  const handleOpenCv = useCallback((trigger: HTMLElement | null) => {
+    cvTriggerRef.current = trigger;
+    setCvOpen(true);
+  }, []);
+
+  const handleCloseCv = useCallback(() => {
+    setCvOpen(false);
+  }, []);
   useEffect(() => {
     const abortCtrl = new AbortController();
     const { signal } = abortCtrl;
@@ -106,14 +118,15 @@ function App() {
 
   return (
     <ThemeProvider>
-      <Header />
+      <Header onOpenCv={handleOpenCv} />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero onOpenCv={handleOpenCv} />
         <Projects />
         <About />
-        <Contact />
+        <Contact onOpenCv={handleOpenCv} />
       </main>
       <Footer />
+      <CvDialog open={cvOpen} onClose={handleCloseCv} triggerRef={cvTriggerRef} />
     </ThemeProvider>
   );
 }
