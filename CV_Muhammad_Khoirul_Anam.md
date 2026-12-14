@@ -1,210 +1,50 @@
-# CURRICULUM VITAE
+# Muhammad Khoirul Anam
+**Flutter & Mobile App Developer**
+West Java, Indonesia | [khoirul.20998@gmail.com](mailto:khoirul.20998@gmail.com) | [linkedin.com/in/asix20998](https://www.linkedin.com/in/asix20998) | [github.com/shirokun20](https://github.com/shirokun20) | [shirokun20.github.io](https://shirokun20.github.io)
 
----
+## Professional Summary
 
-## PERSONAL INFORMATION
+Software developer with 8+ years of experience, including 5+ years in mobile development. Specializes in Flutter for Android and iOS, REST API integration, and enterprise application maintenance. Combines mobile and full-stack experience with open-source software development. Open to remote and freelance projects.
 
-**Name:** Muhammad Khoirul Anam  
-**Position:** Mobile & Application Developer  
-**Location:** Kecamatan Pangandaran, West Java, Indonesia  
-**Email:** khoirul.20998@gmail.com  
-**LinkedIn:** [linkedin.com/in/asix20998](https://www.linkedin.com/in/asix20998)
+## Technical Skills
 
----
+**Mobile:** Flutter, Dart, Kotlin, Swift, React Native
+**Architecture & APIs:** Clean Architecture, BLoC/Cubit, GetX, RxDart, MVC, GetIt, GoRouter, Dio, REST APIs, Firebase Messaging, SQLite
+**Full-stack & delivery:** PHP, Laravel, Java, JavaScript, Git, Azure DevOps, Codemagic, CI/CD
 
-## PROFESSIONAL SUMMARY
+## Professional Experience
 
-Experienced software development professional with expertise since 2018. Started career as a fullstack developer working with PHP and Java, then transitioned to mobile development in September 2021. Currently specializing in mobile application development using Kotlin, Flutter, React Native, and Swift. Working as a freelance developer, actively seeking new opportunities to expand professional network and contribute to diverse projects.
+### Application Developer — PT. Prawathiya Karsa Pradiptha | Feb 2024 – Present
 
----
+- Develop and maintain SEMA and SMART enterprise mobile apps; resolve defects, upgrade Flutter SDK and dependencies, and improve stability and compatibility.
 
-## PROFESSIONAL EXPERIENCE
+### Medior Mobile Developer — Radya Labs Teknologi | Sep 2022 – Dec 2023
 
-### **Application Developer**
-**PT. Prawathiya Karsa Pradiptha** | Bekasi Regency  
-*February 2024 - Present (1 year 9 months)*
+- Contributed to mobile application delivery, architecture and performance improvements across multiple platforms; mentored junior developers and reviewed code.
 
-- Developing and maintaining mobile and application solutions
-- Working with modern mobile development frameworks and technologies
-- Collaborating with cross-functional teams to deliver quality applications
+### Junior Mobile Developer — Radya Labs Teknologi | Sep 2021 – Sep 2022
 
-### **Medior Mobile Developer**
-**Radya Labs Teknologi** | Bandung, West Java  
-*September 2022 - December 2023 (1 year 4 months)*
+- Implemented mobile features using Kotlin, Flutter and React Native; applied reusable code, design patterns and Agile development practices.
 
-- Led mobile development projects with increased responsibilities
-- Mentored junior developers and conducted code reviews
-- Implemented best practices for mobile app architecture and performance optimization
-- Worked with multiple mobile platforms and frameworks
+### Full Stack Developer — PT Prilude Digital Indonesia | Jan 2018 – Aug 2021
 
-### **Junior Mobile Developer**
-**Radya Labs Teknologi** | Bandung, West Java  
-*September 2021 - September 2022 (1 year 1 month)*
+- Built frontend and backend solutions using PHP, Laravel and Java, integrated web service APIs, and collaborated with clients on requirements.
 
-- Transitioned from fullstack to mobile development specialization
-- Developed mobile applications using Kotlin, Flutter, and React Native
-- Participated in agile development processes
-- Learned and applied mobile-specific design patterns and architectures
+## Selected Projects
 
-### **Full Stack Developer**
-**PT Prilude Digital Indonesia** | Tasikmalaya, West Java  
-*January 2018 - August 2021 (3 years 8 months)*
+**SEMA & SMART** — Employee operations and field payment collection apps (Flutter, BLoC, Dio, Firebase). Role: maintenance — defect resolution, Flutter SDK and dependency upgrades, stability and compatibility. [SEMA on Google Play](https://play.google.com/store/apps/details?id=com.pkp.ess) · [SMART on Google Play](https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile)
 
-- Developed both frontend and backend solutions using PHP and Java
-- Built and maintained web applications using Laravel framework
-- Integrated and consumed web service APIs
-- Collaborated with clients to understand requirements and deliver solutions
+**Bumame & BINUS SCHOOL e-Desk** — Healthcare and school platforms (Flutter, React Native, Redux, Azure DevOps).
 
----
+**Ekologis & Bijak Berplastik** — Waste management and recycling apps (Flutter, GetX, RxDart).
 
-## KEY PROJECTS
+**KomikTap Web** — Open-source digital comic web platform. [github.com/shirokun20/komiktap-web](https://github.com/shirokun20/komiktap-web)
 
-### **SEMA - Employee Management Application**
-**PT. Prawathiya Karsa Pradiptha** | *February 2024 - Present*
+**Kuron Mobile** — Open-source Flutter manga reader. [github.com/shirokun20/Kuron-Mobile](https://github.com/shirokun20/Kuron-Mobile)
 
-Mobile application designed to support employees of PT Sinar Mentari Makmur in day-to-day operations. Provides a streamlined interface for accessing company updates, managing tasks, allowances or field-collector workflows, and tracking performance and attendance.
+**Kuron Security** — Open-source AI coding agent security auditing. [github.com/shirokun20/Kuron-Security](https://github.com/shirokun20/Kuron-Security)
 
-**Tech Stack:** Flutter, Bloc, Dio, Flutter Local Storage, Firebase Messaging  
-**Role:** Developer  
-**Responsibilities:**
-- Bug fixing and issue resolution
-- Upgrading dependencies and Flutter SDK version
-- Performance optimization and code improvements
-- Maintaining app stability and compatibility
+## Education & Languages
 
-**Available on:** [Google Play Store](https://play.google.com/store/apps/details?id=com.pkp.ess)
-
-
-
----
-
-### **SMART - Debt Collector Application**
-**PT. Prawathiya Karsa Pradiptha** | *February 2024 - Present*
-
-Mobile debt collector application developed for PT. Sinar Mentari Makmur, designed to streamline payment collection, debt tracking and administrative operations for field collectors and companies.
-
-**Tech Stack:** Flutter, Bloc, Dio, Flutter Local Storage, Firebase Messaging, PHP  
-**Role:** Developer  
-**Responsibilities:**
-- Bug fixing and issue resolution
-- Upgrading dependencies and Flutter SDK version
-- Performance optimization and code improvements
-- Maintaining app stability and compatibility
-
-**Available on:** [Google Play Store](https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile)
-
----
-
-### **Ekologis - Waste Management App**
-*January 2024 - August 2024*
-
-Mobile application for managing plastic waste more effectively and productively. Helps users contribute to environmental conservation while generating value from unused waste through recycling.
-
-**Tech Stack:** Flutter, GetX, Dio, RxDart, Flutter Local Storage, Firebase Messaging, MVC  
-**Role:** Developer
-
----
-
-### **BINUS SCHOOL e-Desk**
-**Radya Labs Teknologi**
-
-Educational app developed for BINUS SCHOOL Indonesia, specifically designed for students and parents to easily access pertinent information such as schedules, grades, policies and latest updates on school events and activities.
-
-**Tech Stack:** React Native, Redux, Azure AD  
-**CI/CD:** Azure DevOps  
-**Role:** Mobile Developer  
-**Website:** [binus.sch.id](https://binus.sch.id/)
-
----
-
-### **Bijak Berplastik - Plastic Waste Management**
-**Radya Labs Teknologi**
-
-Innovative platform that helps users manage plastic waste wisely and support the environment. Users can become environmental heroes while developing savings from recycling results.
-
-**Tech Stack:** Flutter, GetX, Dio, RxDart, Flutter Local Storage, Firebase Messaging, MVC  
-**CI/CD:** Codemagic  
-**Role:** Mobile Developer
-
----
-
-### **Bumame - Health Service Platform**
-**Radya Labs Teknologi**
-
-International standard health service provider app offering Vitamin Booster, Medical Check Up, and Covid Test services. Certified Level 2 Biosafety Laboratory (BSL-2), affiliated with the Indonesian Ministry of Health, validated by Litbangkes, and integrated with PeduliLindungi.
-
-**Tech Stack:** Flutter, GetX, Dio, RxDart, Flutter Local Storage, Firebase Messaging, MVC  
-**CI/CD:** Azure DevOps  
-**Role:** Mobile Developer
-
----
-
-### **Ganjar Mahfud (GP8) - Political Campaign App**
-**Radya Labs Teknologi**
-
-Mobile application developed for political campaign purposes, providing platform for supporters to stay updated and engaged.
-
-**Tech Stack:** Flutter, GetX, Dio, RxDart, Flutter Local Storage, Firebase Messaging, MVC  
-**CI/CD:** Codemagic  
-**Role:** Mobile Developer
-
----
-
-## EDUCATION
-
-### **Bachelor's Degree in Computer Engineering**
-**STMIK DCI**  
-*September 2019 - September 2023*
-
-### **Software Engineering (RPL)**
-**SMK Terpadu Al-Ittihad**  
-*2014 - 2017*
-
----
-
-## TECHNICAL SKILLS
-
-### **Mobile Development**
-- Kotlin (Android)
-- Flutter (Cross-platform)
-- React Native (Cross-platform)
-- Swift (iOS)
-
-### **Web Development**
-- PHP
-- Laravel Framework
-- Java
-
-### **Other Skills**
-- Web Service APIs
-- Mobile App Architecture
-- Agile Development
-- Version Control (Git)
-- RESTful API Integration
-
----
-
-## PROFESSIONAL ATTRIBUTES
-
-- **Adaptability:** Successfully transitioned from fullstack to mobile development
-- **Continuous Learning:** Actively learning and mastering new technologies and frameworks
-- **Problem Solving:** Strong analytical and troubleshooting skills
-- **Collaboration:** Experience working in team environments and with clients
-- **Self-Motivated:** Thriving as a freelance developer with diverse project portfolio
-
----
-
-## LANGUAGES
-
-- **Indonesian:** Native
-- **English:** Professional Working Proficiency
-
----
-
-## AVAILABILITY
-
-Currently working as a freelance developer and actively seeking new opportunities for collaboration and full-time positions.
-
----
-
-*Last Updated: October 2025*
+**Bachelor's Degree in Computer Engineering**, STMIK DCI | 2019–2023 | GPA: 3.66
+Indonesian: Native | English: Professional working proficiency

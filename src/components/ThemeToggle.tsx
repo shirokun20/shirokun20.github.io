@@ -1,20 +1,28 @@
 import React from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/useTheme';
 
 const ThemeToggle: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="fixed top-6 right-6 z-50 p-3 rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg border border-white/40 dark:border-gray-700/40 hover:border-amber-300 dark:hover:border-amber-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-      aria-label="Toggle theme"
+      className="theme-toggle-btn"
+      aria-pressed={isDark}
+      aria-label={
+        isDark
+          ? 'Switch to Sunlit Overworld (light) palette'
+          : 'Switch to Midnight Cartridge (dark) palette'
+      }
+      title={isDark ? 'Sunlit Overworld (Light)' : 'Midnight Cartridge (Dark)'}
     >
-      {theme === 'light' ? (
-        <Moon className="w-6 h-6 text-gray-800" />
+      {isDark ? (
+        <Sun size={16} strokeWidth={2.25} aria-hidden="true" />
       ) : (
-        <Sun className="w-6 h-6 text-amber-400" />
+        <Moon size={16} strokeWidth={2.25} aria-hidden="true" />
       )}
     </button>
   );

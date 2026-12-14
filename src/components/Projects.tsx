@@ -1,124 +1,446 @@
 import React from 'react';
-import { ExternalLink, Github, Smartphone, ShoppingCart, Brain, ParkingCircle } from 'lucide-react';
 
-interface Project {
-  title: string;
+interface CommercialProject {
+  name: string;
+  meta?: string;
+  link?: { href: string; label: string };
   description: string;
-  technologies: string[];
-  githubUrl: string;
-  icon: React.ReactNode;
-  color: string;
+  stack: string;
 }
 
+interface OpenSourceProject {
+  name: string;
+  href: string;
+  linkLabel: string;
+  description: string;
+  stack: string;
+}
+
+const COMMERCIAL_PROJECTS: CommercialProject[] = [
+  {
+    name: 'BINUS SCHOOL e-Desk',
+    link: { href: 'https://binus.sch.id/', label: 'binus.sch.id ->' },
+    description:
+      'Student and parent portal for class schedules, grades, and school announcements built at Radya Labs Teknologi.',
+    stack: 'React Native · Redux · Azure AD · Azure DevOps',
+  },
+  {
+    name: 'Bumame — Health Service Platform',
+    meta: 'Radya Labs Teknologi',
+    description:
+      'Booking client for medical check-ups and lab services with Ministry of Health and Litbangkes integrations.',
+    stack: 'Flutter · GetX · Dio · RxDart · FCM · MVC · Azure DevOps',
+  },
+  {
+    name: 'Ekologis — Waste Management App',
+    meta: 'Jan 2024 – Aug 2024',
+    description:
+      'Plastic waste recycling application helping users track deposits and turn recyclable waste into savings.',
+    stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
+  },
+  {
+    name: 'Bijak Berplastik',
+    meta: 'Radya Labs Teknologi',
+    description: 'Community recycling savings app shipped via Codemagic CI.',
+    stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
+  },
+  {
+    name: 'Ganjar Mahfud (GP8)',
+    meta: 'Radya Labs Teknologi',
+    description: 'Campaign updates and supporter engagement mobile app delivered via Codemagic.',
+    stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
+  },
+];
+
+const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
+  {
+    name: 'Kuron Mobile',
+    href: 'https://github.com/shirokun20/nhasixapp/tree/master',
+    linkLabel: 'shirokun20/nhasixapp ->',
+    description:
+      'Multi-source manga reader built with Flutter and Dart for cross-platform mobile devices.',
+    stack: 'Flutter · Dart · Mobile Architecture',
+  },
+  {
+    name: 'Kuron Security',
+    href: 'https://github.com/shirokun20/kuron-security',
+    linkLabel: 'shirokun20/kuron-security ->',
+    description: 'Evidence-first repository scanner producing SARIF 2.1.0 security reports.',
+    stack: 'Security Tooling · SARIF 2.1.0',
+  },
+  {
+    name: 'Kuron Studio',
+    href: 'https://github.com/yogaputra25/Kuron-studio',
+    linkLabel: 'yogaputra25/Kuron-studio ->',
+    description: 'Collaborative studio workspace built alongside yogaputra25.',
+    stack: 'Collaboration · Tooling',
+  },
+  {
+    name: 'KomikTap Web',
+    href: 'https://github.com/shirokun20/komiktap-web',
+    linkLabel: 'shirokun20/komiktap-web ->',
+    description:
+      'Public web storefront repository; companion mobile and backend repositories are private.',
+    stack: 'Web Storefront · Frontend',
+  },
+];
+
 const Projects: React.FC = () => {
-  const featuredProjects: Project[] = [
-    {
-      title: 'Kuron Mobile App',
-      description: 'A comprehensive mobile application built with modern technologies, providing seamless user experience and robust functionality.',
-      technologies: ['Flutter', 'Dart', 'Mobile Development'],
-      githubUrl: 'https://github.com/shirokun20/nhasixapp/tree/master',
-      icon: <Smartphone className="w-8 h-8" />,
-      color: 'from-blue-400 to-cyan-400'
-    },
-    {
-      title: 'Komiktap Web Shop',
-      description: 'E-commerce platform for comic enthusiasts, featuring modern web technologies and user-friendly shopping experience.',
-      technologies: ['Web Development', 'E-commerce', 'Frontend'],
-      githubUrl: 'https://github.com/shirokun20/komiktap-web',
-      icon: <ShoppingCart className="w-8 h-8" />,
-      color: 'from-pink-400 to-rose-400'
-    },
-    {
-      title: 'Quiz App',
-      description: 'Interactive quiz application with engaging UI and smooth user experience for educational purposes.',
-      technologies: ['React', 'TypeScript', 'Interactive UI'],
-      githubUrl: 'https://github.com/shirokun20/asix-quiz-app',
-      icon: <Brain className="w-8 h-8" />,
-      color: 'from-emerald-400 to-teal-400'
-    },
-    {
-      title: 'Digital Jukir',
-      description: 'Digital parking attendant system modernizing traditional parking management with technology.',
-      technologies: ['Mobile App', 'Digital Solution', 'IoT'],
-      githubUrl: 'https://github.com/shirokun20/jukir_a6',
-      icon: <ParkingCircle className="w-8 h-8" />,
-      color: 'from-orange-400 to-amber-400'
-    }
-  ];
-
   return (
-    <section id="projects" className="py-20 bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 relative transition-colors duration-300">
-      {/* Paper texture */}
-      <div className="absolute inset-0 opacity-20 dark:opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMC4zIi8+PC9zdmc+')]"></div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-gray-200 mb-4">
-            Github Projects
+    <section className="section" id="work" aria-labelledby="work-heading">
+      <div className="container">
+        <div className="section-header-line">
+          <h2 className="section-title" id="work-heading" tabIndex={-1}>
+            Selected Work
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            A showcase of my work in mobile and web development
+          <p className="section-lead">
+            Enterprise Flutter apps in daily operation alongside open-source repositories.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {featuredProjects.map((project, index) => (
-            <div
-              key={index}
-              className="group relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-2xl overflow-hidden border border-white/60 dark:border-gray-700/60 hover:border-amber-200 dark:hover:border-amber-600 transition-all duration-300 hover:shadow-2xl shadow-lg transform hover:-translate-y-2"
-            >
-              <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${project.color}`}></div>
+        <article className="flagship-spread" aria-labelledby="flagship-heading">
+          <div>
+            <p className="flagship-meta">
+              Application Developer · PT. Prawathiya Karsa Pradiptha · Feb 2024 – Present
+            </p>
+            <h3 className="flagship-headline" id="flagship-heading">
+              Keeping SEMA and SMART reliable in daily field operations
+            </h3>
+            <p className="flagship-narrative">
+              Ongoing maintenance across two production Flutter apps built for PT Sinar Mentari
+              Makmur—resolving production bugs, upgrading Flutter SDK and package dependencies,
+              improving app stability, and preserving Play Store compatibility.
+            </p>
 
-              <div className="p-8">
-                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br ${project.color} mb-6 text-white shadow-lg backdrop-blur-sm`}>
-                  {project.icon}
-                </div>
-
-                <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-3 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-                  {project.description}
+            <div className="product-entries">
+              <div className="product-entry">
+                <h4 className="product-entry-title">SEMA — Employee Management App</h4>
+                <p className="product-entry-desc">
+                  Supports employee day-to-day operations: company updates, tasks, allowances,
+                  field-collector workflows, and attendance tracking.
                 </p>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 text-sm bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm text-amber-800 dark:text-amber-400 rounded-full border border-amber-200/50 dark:border-amber-700/50 shadow-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="product-entry-foot">
+                  <span className="product-entry-stack">
+                    Flutter · Bloc · Dio · Local Storage · Firebase Messaging
+                  </span>
+                  <a
+                    className="editorial-link"
+                    href="https://play.google.com/store/apps/details?id=com.pkp.ess"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open SEMA on Google Play -&gt;
+                  </a>
                 </div>
+              </div>
 
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors font-medium"
-                >
-                  <Github className="w-5 h-5" />
-                  <span>View on GitHub</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+              <div className="product-entry product-entry--smart">
+                <h4 className="product-entry-title">SMART — Debt Collector App</h4>
+                <p className="product-entry-desc">
+                  Streamlines payment collection, debt tracking, and field-collector administrative
+                  operations.
+                </p>
+                <div className="product-entry-foot">
+                  <span className="product-entry-stack">
+                    Flutter · Bloc · Dio · Local Storage · Firebase Messaging · PHP
+                  </span>
+                  <a
+                    className="editorial-link editorial-link--teal"
+                    href="https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open SMART on Google Play -&gt;
+                  </a>
+                </div>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        <div className="mt-16 text-center">
-          <a
-            href="https://github.com/shirokun20?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md hover:bg-white/80 dark:hover:bg-gray-700/80 text-gray-800 dark:text-gray-200 rounded-xl transition-all duration-300 border border-white/60 dark:border-gray-700/60 hover:border-amber-300 dark:hover:border-amber-600 shadow-lg hover:shadow-xl transform hover:-translate-y-1 font-medium"
-          >
-            <Github className="w-5 h-5" />
-            <span>View All Repositories</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          <figure className="flagship-slab">
+            <div className="flagship-slab-bar">
+              <span>SEMA &amp; SMART · MOBILE WORKFLOW</span>
+              <span className="flagship-slab-tag">ILLUSTRATION</span>
+            </div>
+            <div className="flagship-slab-body">
+              <svg
+                className="flagship-visual"
+                viewBox="0 0 320 232"
+                role="img"
+                aria-label="Original pixel illustration showing two mobile workflows side by side: SEMA employee task and attendance check-in alongside SMART payment collection sync"
+                shapeRendering="crispEdges"
+              >
+                <rect x="8" y="186" width="304" height="36" fill="var(--surface-muted)" />
+                <rect x="8" y="186" width="304" height="3" fill="var(--border-strong)" />
+
+                <rect x="26" y="12" width="124" height="190" fill="var(--border-strong)" />
+                <rect x="30" y="16" width="116" height="182" fill="var(--surface)" />
+                <rect x="34" y="22" width="108" height="20" fill="var(--accent)" />
+                <text
+                  x="42"
+                  y="36"
+                  fill="var(--accent-fg)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="10"
+                  fontWeight="700"
+                >
+                  SEMA · OPS
+                </text>
+
+                <rect x="38" y="50" width="100" height="32" fill="var(--surface-muted)" />
+                <rect x="38" y="50" width="5" height="32" fill="var(--accent)" />
+                <text
+                  x="49"
+                  y="64"
+                  fill="var(--ink)"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="9"
+                  fontWeight="700"
+                >
+                  Attendance
+                </text>
+                <text
+                  x="49"
+                  y="76"
+                  fill="var(--ink-muted)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Check-in &amp; log
+                </text>
+
+                <rect x="38" y="88" width="100" height="32" fill="var(--surface-muted)" />
+                <rect x="38" y="88" width="5" height="32" fill="var(--gold)" />
+                <text
+                  x="49"
+                  y="102"
+                  fill="var(--ink)"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="9"
+                  fontWeight="700"
+                >
+                  Field Tasks
+                </text>
+                <text
+                  x="49"
+                  y="114"
+                  fill="var(--ink-muted)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Allowances
+                </text>
+
+                <rect x="38" y="126" width="100" height="32" fill="var(--surface-muted)" />
+                <rect x="38" y="126" width="5" height="32" fill="var(--teal)" />
+                <text
+                  x="49"
+                  y="140"
+                  fill="var(--ink)"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="9"
+                  fontWeight="700"
+                >
+                  Updates
+                </text>
+                <text
+                  x="49"
+                  y="152"
+                  fill="var(--ink-muted)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Push notices
+                </text>
+
+                <rect
+                  x="38"
+                  y="166"
+                  width="100"
+                  height="22"
+                  fill="var(--surface-muted)"
+                  stroke="var(--border)"
+                  strokeWidth="1"
+                />
+                <text
+                  x="46"
+                  y="180"
+                  fill="var(--ink-subtle)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  SDK &amp; stability
+                </text>
+
+                <rect x="170" y="32" width="124" height="190" fill="var(--border-strong)" />
+                <rect x="174" y="36" width="116" height="182" fill="var(--surface)" />
+                <rect x="178" y="42" width="108" height="20" fill="var(--teal)" />
+                <text
+                  x="186"
+                  y="56"
+                  fill="var(--teal-fg)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="10"
+                  fontWeight="700"
+                >
+                  SMART · FIELD
+                </text>
+
+                <rect x="182" y="70" width="100" height="32" fill="var(--surface-muted)" />
+                <rect x="182" y="70" width="5" height="32" fill="var(--teal)" />
+                <text
+                  x="193"
+                  y="84"
+                  fill="var(--ink)"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="9"
+                  fontWeight="700"
+                >
+                  Debt Queue
+                </text>
+                <text
+                  x="193"
+                  y="96"
+                  fill="var(--ink-muted)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Account status
+                </text>
+
+                <rect x="182" y="108" width="100" height="32" fill="var(--surface-muted)" />
+                <rect x="182" y="108" width="5" height="32" fill="var(--accent)" />
+                <text
+                  x="193"
+                  y="122"
+                  fill="var(--ink)"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="9"
+                  fontWeight="700"
+                >
+                  Collection
+                </text>
+                <text
+                  x="193"
+                  y="134"
+                  fill="var(--ink-muted)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Field receipt
+                </text>
+
+                <rect x="182" y="146" width="100" height="32" fill="var(--surface-muted)" />
+                <rect x="182" y="146" width="5" height="32" fill="var(--gold)" />
+                <text
+                  x="193"
+                  y="160"
+                  fill="var(--ink)"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="9"
+                  fontWeight="700"
+                >
+                  Local Cache
+                </text>
+                <text
+                  x="193"
+                  y="172"
+                  fill="var(--ink-muted)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Offline storage
+                </text>
+
+                <rect x="182" y="186" width="100" height="22" fill="var(--accent-soft)" />
+                <text
+                  x="190"
+                  y="200"
+                  fill="var(--ink)"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="8"
+                >
+                  Play release ready
+                </text>
+              </svg>
+            </div>
+            <figcaption className="flagship-caption">
+              Original illustration (non-screenshot) · Mobile employee ops (SEMA) and field
+              collection (SMART) workflows.
+            </figcaption>
+          </figure>
+        </article>
+
+        <div className="directory-grid">
+          <div>
+            <h3 className="directory-title">Other Client &amp; Commercial Delivery</h3>
+            <ul className="hairline-list">
+              {COMMERCIAL_PROJECTS.map((project) => (
+                <li key={project.name} className="hairline-row">
+                  <div className="hairline-row-head">
+                    <span className="hairline-row-name">{project.name}</span>
+                    {project.link ? (
+                      <a
+                        className="hairline-row-link"
+                        href={project.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {project.link.label}
+                      </a>
+                    ) : (
+                      <span className="hairline-row-meta">{project.meta}</span>
+                    )}
+                  </div>
+                  <p className="hairline-row-desc">{project.description}</p>
+                  <span className="hairline-row-stack">{project.stack}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="directory-title">Open Source &amp; Public GitHub</h3>
+            <ul className="hairline-list">
+              {OPEN_SOURCE_PROJECTS.map((project) => (
+                <li key={project.name} className="hairline-row">
+                  <div className="hairline-row-head">
+                    <span className="hairline-row-name">{project.name}</span>
+                    <a
+                      className="hairline-row-link"
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {project.linkLabel}
+                    </a>
+                  </div>
+                  <p className="hairline-row-desc">{project.description}</p>
+                  <span className="hairline-row-stack">{project.stack}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="supporting-links">
+              Additional public repositories:{' '}
+              <a
+                href="https://github.com/shirokun20/kuron-extensions"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                kuron-extensions
+              </a>{' '}
+              and{' '}
+              <a
+                href="https://github.com/shirokun20/kuron-design-figcraft"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                kuron-design-figcraft
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </section>

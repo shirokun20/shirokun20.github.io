@@ -4,31 +4,50 @@ import { ThemeContext } from './ThemeContext';
 
 type Theme = 'light' | 'dark';
 
+function getInitialTheme(): Theme {
+  if (typeof window !== 'undefined') {
+    const urlPalette = new URLSearchParams(window.location.search).get('palette');
+    if (urlPalette === 'cartridge') return 'dark';
+    if (urlPalette === 'overworld') return 'light';
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      return savedTheme;
+    }
+  }
+  return 'light';
+}
+
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    const initialTheme = savedTheme || 'light';
-    return initialTheme;
-  });
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
-    localStorage.setItem('theme', theme);
     const root = document.documentElement;
+    const palette = theme === 'dark' ? 'cartridge' : 'overworld';
+
     root.setAttribute('data-theme', theme);
-    
-    // Update dark class for Tailwind CSS
+    root.setAttribute('data-palette', palette);
+
     if (theme === 'dark') {
       root.classList.add('dark');
-      // Also update color-scheme CSS property
       root.style.colorScheme = 'dark';
     } else {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
     }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#101320' : '#EEF6FC');
+    }
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+    setTheme((prevTheme) => {
+      const nextTheme: Theme = prevTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', nextTheme);
+      return nextTheme;
+    });
   };
 
   return (
