@@ -364,9 +364,9 @@ const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
               Flutter &amp; Mobile App Developer
             </p>
             <p className="hero-summary" data-entrance>
-              8+ years in software development (since 2018) and 5+ years specializing in mobile
-              apps (since 2021). Building and maintaining Flutter (Android &amp; iOS), Kotlin, and
-              React Native products backed by REST APIs and offline-capable workflows.
+              I maintain two enterprise Flutter apps, SEMA and SMART, fixing production issues
+              and upgrading Flutter and its dependencies. 8+ years in software development
+              (since 2018) and 5+ years specializing in mobile apps (since 2021).
             </p>
             <div className="hero-actions" data-entrance>
               <span className="sakuga-btn-wrap" id="sakuga-work-wrap">

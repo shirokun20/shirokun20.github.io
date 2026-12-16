@@ -21,33 +21,35 @@ const COMMERCIAL_PROJECTS: CommercialProject[] = [
     name: 'BINUS SCHOOL e-Desk',
     link: { href: 'https://binus.sch.id/', label: 'binus.sch.id ->' },
     description:
-      'Student and parent portal for class schedules, grades, and school announcements built at Radya Labs Teknologi.',
+      'Implemented React Native features for this student and parent portal — class schedules, grades, and school announcements — delivered with the Radya Labs Teknologi team.',
     stack: 'React Native · Redux · Azure AD · Azure DevOps',
   },
   {
     name: 'Bumame — Health Service Platform',
     meta: 'Radya Labs Teknologi',
     description:
-      'Booking client for medical check-ups and lab services with Ministry of Health and Litbangkes integrations.',
+      'Contributed to this Flutter booking client for medical check-ups and lab services at Radya Labs Teknologi, working across GetX state management, Dio networking, and Firebase Messaging.',
     stack: 'Flutter · GetX · Dio · RxDart · FCM · MVC · Azure DevOps',
   },
   {
     name: 'Ekologis — Waste Management App',
     meta: 'Jan 2024 – Aug 2024',
     description:
-      'Plastic waste recycling application helping users track deposits and turn recyclable waste into savings.',
+      'Contributed to this plastic waste recycling application helping users track deposits and turn recyclable waste into savings.',
     stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
   },
   {
     name: 'Bijak Berplastik',
     meta: 'Radya Labs Teknologi',
-    description: 'Community recycling savings app shipped via Codemagic CI.',
+    description:
+      'Contributed to this community recycling savings app at Radya Labs Teknologi, shipped via Codemagic CI.',
     stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
   },
   {
     name: 'Ganjar Mahfud (GP8)',
     meta: 'Radya Labs Teknologi',
-    description: 'Campaign updates and supporter engagement mobile app delivered via Codemagic.',
+    description:
+      'Implemented features for this campaign updates and supporter engagement app at Radya Labs Teknologi, delivered via Codemagic.',
     stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
   },
 ];
