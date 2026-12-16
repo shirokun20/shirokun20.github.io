@@ -8,14 +8,6 @@ interface CommercialProject {
   stack: string;
 }
 
-interface OpenSourceProject {
-  name: string;
-  href: string;
-  linkLabel: string;
-  description: string;
-  stack: string;
-}
-
 const COMMERCIAL_PROJECTS: CommercialProject[] = [
   {
     name: 'BINUS SCHOOL e-Desk',
@@ -51,39 +43,6 @@ const COMMERCIAL_PROJECTS: CommercialProject[] = [
     description:
       'Implemented features for this campaign updates and supporter engagement app at Radya Labs Teknologi, delivered via Codemagic.',
     stack: 'Flutter · GetX · Dio · RxDart · Local Storage · FCM · MVC',
-  },
-];
-
-const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
-  {
-    name: 'Kuron Mobile',
-    href: 'https://github.com/shirokun20/kuron-mobile',
-    linkLabel: 'shirokun20/kuron-mobile ->',
-    description:
-      'Multi-source manga reader built with Flutter and Dart for cross-platform mobile devices.',
-    stack: 'Flutter · Dart · Mobile Architecture',
-  },
-  {
-    name: 'Kuron Security',
-    href: 'https://github.com/shirokun20/kuron-security',
-    linkLabel: 'shirokun20/kuron-security ->',
-    description: 'Evidence-first repository scanner producing SARIF 2.1.0 security reports.',
-    stack: 'Security Tooling · SARIF 2.1.0',
-  },
-  {
-    name: 'Kuron Studio',
-    href: 'https://github.com/yogaputra25/Kuron-studio',
-    linkLabel: 'yogaputra25/Kuron-studio ->',
-    description: 'Collaborative studio workspace built alongside yogaputra25.',
-    stack: 'Collaboration · Tooling',
-  },
-  {
-    name: 'KomikTap Web',
-    href: 'https://github.com/shirokun20/komiktap-web',
-    linkLabel: 'shirokun20/komiktap-web ->',
-    description:
-      'Public web storefront repository; companion mobile and backend repositories are private.',
-    stack: 'Web Storefront · Frontend',
   },
 ];
 
@@ -373,76 +332,31 @@ const Projects: React.FC = () => {
           </figure>
         </article>
 
-        <div className="directory-grid">
-          <div>
-            <h3 className="directory-title">Other Client &amp; Commercial Delivery</h3>
-            <ul className="hairline-list">
-              {COMMERCIAL_PROJECTS.map((project) => (
-                <li key={project.name} className="hairline-row">
-                  <div className="hairline-row-head">
-                    <span className="hairline-row-name">{project.name}</span>
-                    {project.link ? (
-                      <a
-                        className="hairline-row-link"
-                        href={project.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {project.link.label}
-                      </a>
-                    ) : (
-                      <span className="hairline-row-meta">{project.meta}</span>
-                    )}
-                  </div>
-                  <p className="hairline-row-desc">{project.description}</p>
-                  <span className="hairline-row-stack">{project.stack}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="directory-title">Open Source &amp; Public GitHub</h3>
-            <ul className="hairline-list">
-              {OPEN_SOURCE_PROJECTS.map((project) => (
-                <li key={project.name} className="hairline-row">
-                  <div className="hairline-row-head">
-                    <span className="hairline-row-name">{project.name}</span>
+        <div className="directory-single">
+          <h3 className="directory-title">Other Client &amp; Commercial Delivery</h3>
+          <ul className="hairline-list">
+            {COMMERCIAL_PROJECTS.map((project) => (
+              <li key={project.name} className="hairline-row">
+                <div className="hairline-row-head">
+                  <span className="hairline-row-name">{project.name}</span>
+                  {project.link ? (
                     <a
                       className="hairline-row-link"
-                      href={project.href}
+                      href={project.link.href}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {project.linkLabel}
+                      {project.link.label}
                     </a>
-                  </div>
-                  <p className="hairline-row-desc">{project.description}</p>
-                  <span className="hairline-row-stack">{project.stack}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="supporting-links">
-              Additional public repositories:{' '}
-              <a
-                href="https://github.com/shirokun20/kuron-extensions"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                kuron-extensions
-              </a>{' '}
-              and{' '}
-              <a
-                href="https://github.com/shirokun20/kuron-design-figcraft"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                kuron-design-figcraft
-              </a>
-              .
-            </p>
-          </div>
+                  ) : (
+                    <span className="hairline-row-meta">{project.meta}</span>
+                  )}
+                </div>
+                <p className="hairline-row-desc">{project.description}</p>
+                <span className="hairline-row-stack">{project.stack}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

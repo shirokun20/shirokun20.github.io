@@ -4,6 +4,8 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import About from './components/About';
+import OpenSource from './components/OpenSource';
+import BackToTop from './components/BackToTop';
 import Contact from './components/Contact';
 import Support from './components/Support';
 import Footer from './components/Footer';
@@ -53,7 +55,7 @@ function App() {
         { threshold: 0.08 }
       );
 
-      ['work', 'about', 'contact', 'support'].forEach((id) => {
+      ['work', 'about', 'open-source', 'contact', 'support'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) revealObserver.observe(el);
       });
@@ -124,10 +126,12 @@ function App() {
         <Hero onOpenCv={handleOpenCv} />
         <Projects />
         <About />
+        <OpenSource />
         <Contact onOpenCv={handleOpenCv} />
         <Support />
       </main>
       <Footer />
+      <BackToTop />
       <CvDialog open={cvOpen} onClose={handleCloseCv} triggerRef={cvTriggerRef} />
     </ThemeProvider>
   );

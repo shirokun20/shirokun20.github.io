@@ -10,11 +10,15 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
+  { href: '#open-source', label: 'Open Source' },
   { href: '#contact', label: 'Contact' },
 ] as const;
 
+const NAV_HREFS = new Set<string>(NAV_ITEMS.map((item) => item.href));
+
 const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
   const transientAnimsRef = useRef<Set<Animation>>(new Set());
@@ -47,6 +51,57 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
       transientAnims.clear();
     };
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    const abortCtrl = new AbortController();
+    const { signal } = abortCtrl;
+
+    // Deep links: landing directly on a section hash must honor the sticky
+    // header offset, so route them through the same navigation helper.
+    if (typeof window.location.hash === 'string' && NAV_HREFS.has(window.location.hash)) {
+      const hash = window.location.hash;
+      requestAnimationFrame(() => {
+        if (window.location.hash === hash) {
+          navigateToSection(hash, true);
+        }
+      });
+    }
+
+    const onHashChange = () => {
+      const hash = window.location.hash;
+      if (NAV_HREFS.has(hash)) {
+        navigateToSection(hash, prefersReducedMotion());
+      }
+    };
+    window.addEventListener('hashchange', onHashChange, { signal });
+
+    // Scroll-spy: mark the section currently crossing the viewport band so
+    // keyboard, mouse and touch users all see the same active nav item.
+    const spyTargets = NAV_ITEMS.map((item) =>
+      document.getElementById(item.href.slice(1))
+    ).filter((el): el is HTMLElement => el !== null);
+    if ('IntersectionObserver' in window && spyTargets.length > 0) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(`#${entry.target.id}`);
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+      );
+      spyTargets.forEach((target) => spy.observe(target));
+      return () => {
+        abortCtrl.abort();
+        spy.disconnect();
+      };
+    }
+
+    return () => {
+      abortCtrl.abort();
+    };
+  }, []);
 
   const handleToggleMenu = () => {
     const nextOpen = !mobileMenuOpen;
@@ -135,6 +190,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
                 className="nav-link"
                 href={item.href}
                 data-nav={item.href.slice(1)}
+                aria-current={activeSection === item.href ? 'true' : undefined}
                 onClick={(e) => handleSectionLinkClick(e, item.href)}
               >
                 {item.label}
@@ -187,6 +243,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
                 <a
                   href={item.href}
                   data-nav={item.href.slice(1)}
+                  aria-current={activeSection === item.href ? 'true' : undefined}
                   onClick={(e) => handleSectionLinkClick(e, item.href, true)}
                 >
                   {item.label} <span aria-hidden="true">-&gt;</span>
