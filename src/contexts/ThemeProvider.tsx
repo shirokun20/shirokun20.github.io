@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeContext } from './ThemeContext';
 
@@ -39,10 +39,26 @@ function getInitialTheme(): Theme {
   return 'light';
 }
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+function getFirstRenderTheme(): Theme {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 'light';
+  // When hydrating prerendered markup, match the server ('light') so the first
+  // client render is identical; the mount effect below then applies T5 priority.
+  if (document.getElementById('root')?.hasChildNodes()) return 'light';
+  return getInitialTheme();
+}
+
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [theme, setTheme] = useState<Theme>(getFirstRenderTheme);
 
   useEffect(() => {
+    // Post-hydration only: align with T5 priority without affecting SSR markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTheme(getInitialTheme());
+  }, []);
+
+  useIsomorphicLayoutEffect(() => {
     const root = document.documentElement;
     const palette = theme === 'dark' ? 'cartridge' : 'overworld';
 
