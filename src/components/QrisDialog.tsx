@@ -97,11 +97,16 @@ const QrisDialog: React.FC<QrisDialogProps> = ({ open, onClose, triggerRef }) =>
         </button>
       </div>
       <div className="qris-dialog-body">
-        <img
-          className="qris-large-img"
-          src="/donation_qris.jpeg"
-          alt="Enlarged QRIS donation QR code for Shirokun"
-        />
+        {open && (
+          <img
+            className="qris-large-img"
+            src="/donation_qris.jpeg"
+            alt="Enlarged QRIS donation QR code for Shirokun"
+            width={1136}
+            height={1600}
+            decoding="async"
+          />
+        )}
         <p className="qris-dialog-note">
           Scan with any Indonesian banking or e-wallet app. Press Escape or Close to return.
         </p>

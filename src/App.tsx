@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import Projects from './components/Projects';
 import About from './components/About';
 import Contact from './components/Contact';
+import Support from './components/Support';
 import Footer from './components/Footer';
 import CvDialog from './components/CvDialog';
 import { prefersReducedMotion, trackTransientAnimation } from './utils/motion';
@@ -52,7 +53,7 @@ function App() {
         { threshold: 0.08 }
       );
 
-      ['work', 'about', 'contact'].forEach((id) => {
+      ['work', 'about', 'contact', 'support'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) revealObserver.observe(el);
       });
@@ -124,6 +125,7 @@ function App() {
         <Projects />
         <About />
         <Contact onOpenCv={handleOpenCv} />
+        <Support />
       </main>
       <Footer />
       <CvDialog open={cvOpen} onClose={handleCloseCv} triggerRef={cvTriggerRef} />
