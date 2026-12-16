@@ -92,6 +92,9 @@ const Projects: React.FC = () => {
                   >
                     Open SEMA on Google Play -&gt;
                   </a>
+                  <span className="product-entry-downloads">
+                    100+ cumulative downloads on Google Play · Dec 2026
+                  </span>
                 </div>
               </div>
 
@@ -113,223 +116,116 @@ const Projects: React.FC = () => {
                   >
                     Open SMART on Google Play -&gt;
                   </a>
+                  <span className="product-entry-downloads">
+                    50K+ cumulative downloads on Google Play · Dec 2026
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
-          <figure className="flagship-slab">
+          <figure className="flagship-slab" aria-labelledby="gallery-heading">
             <div className="flagship-slab-bar">
-              <span>SEMA &amp; SMART · MOBILE WORKFLOW</span>
-              <span className="flagship-slab-tag">ILLUSTRATION</span>
+              <span id="gallery-heading">SEMA &amp; SMART · PLAY STORE GALLERY</span>
+              <span className="flagship-slab-tag">OFFICIAL</span>
             </div>
             <div className="flagship-slab-body">
-              <svg
-                className="flagship-visual"
-                viewBox="0 0 320 232"
-                role="img"
-                aria-label="Original pixel illustration showing two mobile workflows side by side: SEMA employee task and attendance check-in alongside SMART payment collection sync"
-                shapeRendering="crispEdges"
-              >
-                <rect x="8" y="186" width="304" height="36" fill="var(--surface-muted)" />
-                <rect x="8" y="186" width="304" height="3" fill="var(--border-strong)" />
-
-                <rect x="26" y="12" width="124" height="190" fill="var(--border-strong)" />
-                <rect x="30" y="16" width="116" height="182" fill="var(--surface)" />
-                <rect x="34" y="22" width="108" height="20" fill="var(--accent)" />
-                <text
-                  x="42"
-                  y="36"
-                  fill="var(--accent-fg)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  SEMA · OPS
-                </text>
-
-                <rect x="38" y="50" width="100" height="32" fill="var(--surface-muted)" />
-                <rect x="38" y="50" width="5" height="32" fill="var(--accent)" />
-                <text
-                  x="49"
-                  y="64"
-                  fill="var(--ink)"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="9"
-                  fontWeight="700"
-                >
-                  Attendance
-                </text>
-                <text
-                  x="49"
-                  y="76"
-                  fill="var(--ink-muted)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Check-in &amp; log
-                </text>
-
-                <rect x="38" y="88" width="100" height="32" fill="var(--surface-muted)" />
-                <rect x="38" y="88" width="5" height="32" fill="var(--gold)" />
-                <text
-                  x="49"
-                  y="102"
-                  fill="var(--ink)"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="9"
-                  fontWeight="700"
-                >
-                  Field Tasks
-                </text>
-                <text
-                  x="49"
-                  y="114"
-                  fill="var(--ink-muted)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Allowances
-                </text>
-
-                <rect x="38" y="126" width="100" height="32" fill="var(--surface-muted)" />
-                <rect x="38" y="126" width="5" height="32" fill="var(--teal)" />
-                <text
-                  x="49"
-                  y="140"
-                  fill="var(--ink)"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="9"
-                  fontWeight="700"
-                >
-                  Updates
-                </text>
-                <text
-                  x="49"
-                  y="152"
-                  fill="var(--ink-muted)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Push notices
-                </text>
-
-                <rect
-                  x="38"
-                  y="166"
-                  width="100"
-                  height="22"
-                  fill="var(--surface-muted)"
-                  stroke="var(--border)"
-                  strokeWidth="1"
-                />
-                <text
-                  x="46"
-                  y="180"
-                  fill="var(--ink-subtle)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  SDK &amp; stability
-                </text>
-
-                <rect x="170" y="32" width="124" height="190" fill="var(--border-strong)" />
-                <rect x="174" y="36" width="116" height="182" fill="var(--surface)" />
-                <rect x="178" y="42" width="108" height="20" fill="var(--teal)" />
-                <text
-                  x="186"
-                  y="56"
-                  fill="var(--teal-fg)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  SMART · FIELD
-                </text>
-
-                <rect x="182" y="70" width="100" height="32" fill="var(--surface-muted)" />
-                <rect x="182" y="70" width="5" height="32" fill="var(--teal)" />
-                <text
-                  x="193"
-                  y="84"
-                  fill="var(--ink)"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="9"
-                  fontWeight="700"
-                >
-                  Debt Queue
-                </text>
-                <text
-                  x="193"
-                  y="96"
-                  fill="var(--ink-muted)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Account status
-                </text>
-
-                <rect x="182" y="108" width="100" height="32" fill="var(--surface-muted)" />
-                <rect x="182" y="108" width="5" height="32" fill="var(--accent)" />
-                <text
-                  x="193"
-                  y="122"
-                  fill="var(--ink)"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="9"
-                  fontWeight="700"
-                >
-                  Collection
-                </text>
-                <text
-                  x="193"
-                  y="134"
-                  fill="var(--ink-muted)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Field receipt
-                </text>
-
-                <rect x="182" y="146" width="100" height="32" fill="var(--surface-muted)" />
-                <rect x="182" y="146" width="5" height="32" fill="var(--gold)" />
-                <text
-                  x="193"
-                  y="160"
-                  fill="var(--ink)"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="9"
-                  fontWeight="700"
-                >
-                  Local Cache
-                </text>
-                <text
-                  x="193"
-                  y="172"
-                  fill="var(--ink-muted)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Offline storage
-                </text>
-
-                <rect x="182" y="186" width="100" height="22" fill="var(--accent-soft)" />
-                <text
-                  x="190"
-                  y="200"
-                  fill="var(--ink)"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="8"
-                >
-                  Play release ready
-                </text>
-              </svg>
+              <div className="gallery-app">
+                <h4 className="gallery-app-title">SEMA — Employee Management</h4>
+                <div className="gallery-row">
+                  <a
+                    className="gallery-link"
+                    href="https://play.google.com/store/apps/details?id=com.pkp.ess"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open SEMA on Google Play — leave request screenshot"
+                  >
+                    <img
+                      src="/projects/sema/screenshot-cuti.webp"
+                      width={589}
+                      height={1080}
+                      loading="lazy"
+                      decoding="async"
+                      alt="SEMA app leave request screen showing annual leave balance, leave form fields and a submit button"
+                    />
+                  </a>
+                  <a
+                    className="gallery-link"
+                    href="https://play.google.com/store/apps/details?id=com.pkp.ess"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open SEMA on Google Play — submission history screenshot"
+                  >
+                    <img
+                      src="/projects/sema/screenshot-riwayat.webp"
+                      width={589}
+                      height={1080}
+                      loading="lazy"
+                      decoding="async"
+                      alt="SEMA app submission history screen listing leave requests with review statuses and a new submission button"
+                    />
+                  </a>
+                </div>
+              </div>
+              <div className="gallery-app">
+                <h4 className="gallery-app-title">SMART — Debt Collector</h4>
+                <div className="gallery-row">
+                  <a
+                    className="gallery-link"
+                    href="https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open SMART on Google Play — attendance screenshot"
+                  >
+                    <img
+                      src="/projects/smart/screenshot-attendance.webp"
+                      width={887}
+                      height={1920}
+                      loading="lazy"
+                      decoding="async"
+                      alt="SMART app attendance screen showing office location, check-in time and a check-in button"
+                    />
+                  </a>
+                  <a
+                    className="gallery-link"
+                    href="https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open SMART on Google Play — attendance history screenshot"
+                  >
+                    <img
+                      src="/projects/smart/screenshot-history.webp"
+                      width={887}
+                      height={1920}
+                      loading="lazy"
+                      decoding="async"
+                      alt="SMART app attendance history screen listing check-in and check-out times"
+                    />
+                  </a>
+                </div>
+              </div>
             </div>
             <figcaption className="flagship-caption">
-              Original illustration (non-screenshot) · Mobile employee ops (SEMA) and field
-              collection (SMART) workflows.
+              Official screenshots from the Google Play listings for SEMA and SMART.
             </figcaption>
           </figure>
+        </article>
+
+        <article className="case-slab" aria-labelledby="case-heading">
+          <h3 className="case-title" id="case-heading">
+            Maintenance case study
+          </h3>
+          <p className="case-lead">
+            How production issues get resolved across both apps, in the owner&apos;s words:
+          </p>
+          <ul className="case-list">
+            <li>Analyzed production issues reported from daily field operations.</li>
+            <li>Explored potential solutions with AI assistance before changing code.</li>
+            <li>
+              Upgraded Flutter, dependencies and release versions, then observed fewer crashes
+              across the two apps in Google Play Console.
+            </li>
+          </ul>
         </article>
 
         <div className="directory-single">

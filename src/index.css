@@ -920,6 +920,93 @@ button {
   line-height: 1.45;
 }
 
+.product-entry-downloads {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+/* Official Play Store screenshot gallery inside the flagship slab */
+.gallery-app + .gallery-app {
+  margin-top: 18px;
+}
+
+.gallery-app-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.gallery-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-link {
+  display: block;
+  line-height: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  transition: border-color 110ms ease, transform 110ms ease;
+}
+
+.gallery-link:hover {
+  border-color: var(--border-strong);
+  transform: translate(-1px, -1px);
+}
+
+.gallery-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--border-strong);
+}
+
+.gallery-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Concise maintenance case study slab */
+.case-slab {
+  margin: 0 0 44px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--slab-shadow);
+}
+
+.case-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.case-lead {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.case-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.case-list li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 /* Cleaner Project Directory Rows with Crisp Separators & Designed Focus */
 .directory-grid {
   display: grid;
