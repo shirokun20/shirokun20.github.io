@@ -11,14 +11,6 @@ interface OpenSourceProject {
 
 const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   {
-    name: 'Kuron Mobile',
-    href: 'https://github.com/shirokun20/kuron-mobile',
-    linkLabel: 'shirokun20/kuron-mobile ->',
-    description:
-      'Multi-source manga reader built with Flutter and Dart for cross-platform mobile devices.',
-    stack: 'Flutter · Dart · Mobile Architecture',
-  },
-  {
     name: 'Kuron Security',
     href: 'https://github.com/shirokun20/kuron-security',
     linkLabel: 'shirokun20/kuron-security ->',
@@ -56,7 +48,80 @@ const OpenSource: React.FC = () => {
           </p>
         </div>
 
+        <article className="featured-oss" id="kuron-mobile" aria-labelledby="kuron-mobile-heading">
+          <div>
+            <p className="featured-oss-tag">{t.kuronTag}</p>
+            <h2 className="featured-oss-title" id="kuron-mobile-heading">
+              {t.kuronName}
+            </h2>
+            <p className="featured-oss-desc">{t.kuronDesc}</p>
+            <p className="featured-oss-downloads">{t.kuronDownloads}</p>
+            <ul className="featured-oss-versions">
+              {t.kuronVersions.map((version) => (
+                <li key={version}>{version}</li>
+              ))}
+            </ul>
+            <div className="featured-oss-links">
+              <a
+                className="hairline-row-link"
+                href="https://github.com/shirokun20/kuron-mobile"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.kuronRepo}
+              </a>
+              <a
+                className="hairline-row-link"
+                href="https://github.com/shirokun20/kuron-mobile/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.kuronReleases}
+              </a>
+            </div>
+          </div>
+
+          <figure className="featured-oss-gallery">
+            <div className="gallery-row">
+              <a
+                className="gallery-link"
+                href="https://github.com/shirokun20/kuron-mobile/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.galKuronStartup}
+              >
+                <img
+                  src="/projects/kuron/kuron-startup-mascot.png"
+                  width={1220}
+                  height={2712}
+                  loading="lazy"
+                  decoding="async"
+                  alt={t.altKuronStartup}
+                />
+              </a>
+              <a
+                className="gallery-link"
+                href="https://github.com/shirokun20/kuron-mobile/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.galKuronFilters}
+              >
+                <img
+                  src="/projects/kuron/kuron-advanced-search-filters.png"
+                  width={1220}
+                  height={2712}
+                  loading="lazy"
+                  decoding="async"
+                  alt={t.altKuronFilters}
+                />
+              </a>
+            </div>
+            <figcaption className="featured-oss-caption">{t.kuronCaption}</figcaption>
+          </figure>
+        </article>
+
         <div className="directory-single">
+          <h3 className="directory-title">{t.osMoreTitle}</h3>
           <ul className="hairline-list">
             {OPEN_SOURCE_PROJECTS.map((project, index) => (
               <li key={project.name} className="hairline-row">

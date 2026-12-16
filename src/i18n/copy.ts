@@ -103,11 +103,32 @@ const en = {
   osTitle: 'Open Source & Public GitHub',
   osLead: 'Public repositories maintained alongside commercial delivery.',
   osDesc: [
-    'Multi-source manga reader built with Flutter and Dart for cross-platform mobile devices.',
     'Evidence-first repository scanner producing SARIF 2.1.0 security reports.',
     'Collaborative studio workspace built alongside yogaputra25.',
     'Public web storefront repository; companion mobile and backend repositories are private.',
   ],
+  kuronTag: 'FEATURED',
+  kuronName: 'Kuron Mobile',
+  kuronDesc:
+    'Multi-source manga reader built with Flutter and Dart for cross-platform mobile devices.',
+  kuronDownloads:
+    '4,499 cumulative APK downloads across 18 public app releases · v0.9.15+24 (Apr 3) to v0.11.0+41 (Dec 13) · snapshot 16 Dec 2026',
+  kuronVersions: [
+    'v0.9.29+39: reader fixes.',
+    'v0.10.0+40: refined animations with reduced-motion support.',
+    'v0.11.0+41: streaming buffering and connection reuse.',
+  ],
+  kuronRepo: 'shirokun20/kuron-mobile ->',
+  kuronReleases: 'Browse releases on GitHub ->',
+  kuronCaption: 'Official Kuron Mobile screenshots from the project repository.',
+  altKuronStartup:
+    'Kuron Mobile startup screen showing the Kuron cat mascot, sync status and launch progress',
+  altKuronFilters:
+    'Kuron Mobile advanced search screen with filter categories, language options and a search button',
+  galKuronStartup: 'Browse Kuron Mobile releases on GitHub — startup screen',
+  galKuronFilters: 'Browse Kuron Mobile releases on GitHub — advanced search screen',
+  heroProof: 'Kuron Mobile · 4,499 APK downloads across 18 releases ->',
+  osMoreTitle: 'More open source',
   osMoreBefore: 'Additional public repositories:',
   osMoreAnd: 'and',
   contactTitle: 'Contact & CV',
@@ -247,11 +268,32 @@ const id: Strings = {
   osTitle: 'Open Source & GitHub Publik',
   osLead: 'Repositori publik yang dikelola bersamaan dengan pekerjaan komersial.',
   osDesc: [
-    'Pembaca manga multi-sumber yang dibangun dengan Flutter dan Dart untuk perangkat seluler lintas platform.',
     'Pemindai repositori berbasis bukti yang menghasilkan laporan keamanan SARIF 2.1.0.',
     'Ruang kerja studio kolaboratif yang dibangun bersama yogaputra25.',
     'Repositori etalase web publik; repositori pendamping seluler dan backend bersifat privat.',
   ],
+  kuronTag: 'UNGGULAN',
+  kuronName: 'Kuron Mobile',
+  kuronDesc:
+    'Pembaca manga multi-sumber yang dibangun dengan Flutter dan Dart untuk perangkat seluler lintas platform.',
+  kuronDownloads:
+    '4.499 unduhan APK kumulatif di 18 rilis aplikasi publik · v0.9.15+24 (3 Apr) hingga v0.11.0+41 (13 Des) · cuplikan 16 Des 2026',
+  kuronVersions: [
+    'v0.9.29+39: perbaikan pembaca.',
+    'v0.10.0+40: animasi yang disempurnakan dengan dukungan reduced motion.',
+    'v0.11.0+41: buffering streaming dan penggunaan ulang koneksi.',
+  ],
+  kuronRepo: 'shirokun20/kuron-mobile ->',
+  kuronReleases: 'Jelajahi rilis di GitHub ->',
+  kuronCaption: 'Tangkapan layar resmi Kuron Mobile dari repositori proyek.',
+  altKuronStartup:
+    'Layar mulai Kuron Mobile yang menampilkan maskot kucing Kuron, status sinkronisasi, dan progres peluncuran',
+  altKuronFilters:
+    'Layar pencarian lanjutan Kuron Mobile dengan kategori filter, opsi bahasa, dan tombol pencarian',
+  galKuronStartup: 'Jelajahi rilis Kuron Mobile di GitHub — layar mulai',
+  galKuronFilters: 'Jelajahi rilis Kuron Mobile di GitHub — layar pencarian lanjutan',
+  heroProof: 'Kuron Mobile · 4.499 unduhan APK di 18 rilis ->',
+  osMoreTitle: 'Open source lainnya',
   osMoreBefore: 'Repositori publik lainnya:',
   osMoreAnd: 'dan',
   contactTitle: 'Kontak & CV',

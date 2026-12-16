@@ -349,6 +349,11 @@ const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
     navigateToSection('#work', reducedMotionRef.current, transientAnimsRef.current);
   };
 
+  const handleProofActivate = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    navigateToSection('#kuron-mobile', reducedMotionRef.current, transientAnimsRef.current);
+  };
+
   return (
     <section className="hero" id="hero" ref={heroRef} aria-labelledby="hero-heading">
       <Clouds />
@@ -504,6 +509,11 @@ const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
                 <span>{t.viewCv}</span>
               </button>
             </div>
+            <p className="hero-proof" data-entrance>
+              <a href="#kuron-mobile" onClick={handleProofActivate}>
+                {t.heroProof}
+              </a>
+            </p>
           </div>
 
           <div className="hero-diorama" id="hero-diorama" ref={dioramaRef} data-entrance>

@@ -1090,6 +1090,129 @@ button {
   max-width: 760px;
 }
 
+#kuron-mobile {
+  scroll-margin-top: 66px;
+}
+
+/* Featured Kuron Mobile block topping the Open Source section */
+.featured-oss {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 44px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--slab-shadow);
+}
+
+.featured-oss-tag {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border: 1px solid var(--border-strong);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.featured-oss-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.featured-oss-desc {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.featured-oss-downloads {
+  margin: 0 0 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--teal);
+  line-height: 1.6;
+}
+
+.featured-oss-versions {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.featured-oss-versions li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.featured-oss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.featured-oss-gallery {
+  margin: 0;
+}
+
+.featured-oss-caption {
+  margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* Compact linked proof under the hero CTAs */
+.hero-proof {
+  margin: 14px 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+}
+
+.hero-proof a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 2px 8px;
+  margin-left: -8px;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border: 2px solid transparent;
+}
+
+.hero-proof a:hover {
+  background: var(--teal-soft);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.hero-proof a:focus-visible {
+  background: var(--focus-bg);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .featured-oss {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 .directory-title {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 19px;
