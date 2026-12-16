@@ -8,8 +8,9 @@
 // - external https URLs return < 400 (HEAD, GET fallback, retries)
 //
 // Exit code: 1 when actual broken links exist, 0 otherwise. Transient
-// external failures (429 / 5xx / timeouts / resets) are reported
-// separately as warnings and never fail the build.
+// external failures (429 / 5xx / timeouts / resets) and unverified
+// access denials (403 bot-walls: neither success nor proof of broken)
+// are reported separately as warnings and never fail the build.
 
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -80,8 +81,8 @@ const isSkipped = ({ url, rel }) => {
 const checkInternal = (pathname) => {
   const clean = pathname.split('?')[0].split('#')[0] || '/';
   const rel = clean === '/' ? 'index.html' : clean.replace(/^\//, '');
-  // extensionless route: GitHub Pages serves 404.html; treat as ok when 404.html exists
-  if (!rel.includes('.') && existsSync(join(DIST, '404.html'))) return { ok: true, detail: '200 via 404.html' };
+  // No extensionless fallback: a custom 404.html does not make a missing
+  // path a success (GitHub Pages still serves it with a 404 status).
   const hit = existsSync(join(DIST, rel));
   return hit ? { ok: true, detail: 'file exists' } : { ok: false, detail: `missing dist/${rel}` };
 };
@@ -111,7 +112,8 @@ async function fetchOnce(url, method) {
 }
 
 // Transient = worth retrying / not our bug: rate limits, server errors,
-// bot-wall statuses, timeouts, reset connections.
+// LinkedIn-style bot-wall statuses, timeouts, reset connections.
+// HTTP 403 is separate (unverified): access denied proves nothing either way.
 const TRANSIENT_STATUS = new Set([408, 425, 429, 500, 502, 503, 504, 999]);
 const TRANSIENT_CODES = new Set(['ECONNRESET', 'ECONNREFUSED', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH', 'ETIMEDOUT']);
 
@@ -120,7 +122,10 @@ async function checkExternal(url) {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     try {
       let r = await fetchOnce(url, 'HEAD');
-      if (r.status === 405 || r.status === 501) r = await fetchOnce(url, 'GET');
+      if (r.status === 405 || r.status === 501 || r.status === 403) r = await fetchOnce(url, 'GET');
+      if (r.status === 403) {
+        return { verdict: 'unverified', detail: 'HTTP 403 access denied (bot-wall?) - URL not verified, not proven broken' };
+      }
       if (r.status < 400) return { verdict: 'ok', detail: `HTTP ${r.status}` };
       if (TRANSIENT_STATUS.has(r.status) && attempt < MAX_ATTEMPTS) {
         last = `HTTP ${r.status}`;
@@ -187,6 +192,7 @@ const print = (title, rows) => {
 };
 print('broken', bucket('broken'));
 print('transient external (warning only)', bucket('transient'));
+print('unverified external (warning only)', bucket('unverified'));
 print('ok', bucket('ok'));
 console.log(`\nskipped: ${bucket('skipped').length}`);
 
