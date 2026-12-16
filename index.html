@@ -20,6 +20,42 @@
     />
     <meta name="author" content="Muhammad Khoirul Anam" />
     <meta name="theme-color" content="#EEF6FC" />
+    <script>
+      // Pre-paint theme: mirrors getInitialTheme() in src/contexts/ThemeProvider.tsx
+      // (URL palette > valid stored value > OS preference > light). Runs before CSS
+      // so the first paint already uses the resolved palette, even if the JS
+      // bundle is slow. Storage access is guarded for blocked-storage browsers.
+      (function () {
+        try {
+          var theme = null;
+          var palette = new URLSearchParams(window.location.search).get('palette');
+          if (palette === 'cartridge') theme = 'dark';
+          else if (palette === 'overworld') theme = 'light';
+          if (!theme) {
+            try {
+              var stored = window.localStorage.getItem('theme');
+              if (stored === 'dark' || stored === 'light') theme = stored;
+            } catch (e) {}
+          }
+          if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+          if (!theme) theme = 'light';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.setAttribute('data-palette', theme === 'dark' ? 'cartridge' : 'overworld');
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#101320' : '#EEF6FC');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://shirokun20.github.io/" />
 
     <!-- Open Graph / link previews -->

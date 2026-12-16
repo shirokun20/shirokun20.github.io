@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeContext } from './ThemeContext';
 
@@ -41,42 +41,58 @@ function getInitialTheme(): Theme {
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-function getFirstRenderTheme(): Theme {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return 'light';
-  // When hydrating prerendered markup, match the server ('light') so the first
-  // client render is identical; the mount effect below then applies T5 priority.
-  if (document.getElementById('root')?.hasChildNodes()) return 'light';
-  return getInitialTheme();
+/* Attribute writes are change-guarded so hydration never mutates what the
+   pre-paint script already set (no MutationObserver-visible reset to light). */
+function setAttributeIfChanged(el: Element, name: string, value: string): void {
+  if (el.getAttribute(name) !== value) {
+    el.setAttribute(name, value);
+  }
+}
+
+function applyThemeAttributes(theme: Theme): void {
+  const root = document.documentElement;
+  const palette = theme === 'dark' ? 'cartridge' : 'overworld';
+
+  setAttributeIfChanged(root, 'data-theme', theme);
+  setAttributeIfChanged(root, 'data-palette', palette);
+
+  // contains() guards avoid even no-op mutation records for redundant adds.
+  if (theme === 'dark') {
+    if (!root.classList.contains('dark')) root.classList.add('dark');
+  } else if (root.classList.contains('dark')) {
+    root.classList.remove('dark');
+  }
+  if (root.style.colorScheme !== theme) {
+    root.style.colorScheme = theme;
+  }
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    setAttributeIfChanged(themeMeta, 'content', theme === 'dark' ? '#101320' : '#EEF6FC');
+  }
 }
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(getFirstRenderTheme);
-
-  useEffect(() => {
-    // Post-hydration only: align with T5 priority without affecting SSR markup.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(getInitialTheme());
-  }, []);
+  // Always match SSR ('light') on first render so hydration markup is identical;
+  // the mount layout effect below resolves the real theme before paint.
+  const [theme, setTheme] = useState<Theme>('light');
+  const appliedRef = useRef<Theme | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    const root = document.documentElement;
-    const palette = theme === 'dark' ? 'cartridge' : 'overworld';
-
-    root.setAttribute('data-theme', theme);
-    root.setAttribute('data-palette', palette);
-
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.style.colorScheme = 'dark';
-    } else {
-      root.classList.remove('dark');
-      root.style.colorScheme = 'light';
+    if (appliedRef.current !== null) {
+      if (appliedRef.current === theme) return;
+      appliedRef.current = theme;
+      applyThemeAttributes(theme);
+      return;
     }
-
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#101320' : '#EEF6FC');
+    // First run (mount / hydration): resolve once via the single source of
+    // truth, never reset pre-painted attributes back to light.
+    const resolved = getInitialTheme();
+    appliedRef.current = resolved;
+    if (resolved !== theme) {
+      setTheme(resolved);
     }
+    applyThemeAttributes(resolved);
   }, [theme]);
 
   const toggleTheme = () => {
