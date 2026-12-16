@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { navigateToSection, prefersReducedMotion } from '../utils/motion';
+import { useLanguage } from '../contexts/useLanguage';
 
 const BackToTop: React.FC = () => {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -30,10 +32,10 @@ const BackToTop: React.FC = () => {
       type="button"
       className="back-to-top"
       id="back-to-top"
-      aria-label="Back to top"
+      aria-label={t.backTop}
       onClick={() => navigateToSection('#hero', prefersReducedMotion())}
     >
-      <span aria-hidden="true">&uarr;</span> Top
+      <span aria-hidden="true">&uarr;</span> {t.backTopShort}
     </button>
   );
 };

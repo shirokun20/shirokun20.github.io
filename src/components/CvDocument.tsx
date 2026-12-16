@@ -119,7 +119,7 @@ const CvDocument: React.FC<CvDocumentProps> = ({ variant }) => {
   );
 
   return (
-    <article className={`cv-doc cv-doc--${variant}`}>
+    <article className={`cv-doc cv-doc--${variant}`} lang="en">
       <header className="cv-doc-header">
         <NameHeading className="cv-doc-name">{CV_DATA.name}</NameHeading>
         <p className="cv-doc-role">{CV_DATA.title}</p>

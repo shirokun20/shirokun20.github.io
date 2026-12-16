@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../utils/motion';
+import { useLanguage } from '../contexts/useLanguage';
 
 interface QrisDialogProps {
   open: boolean;
@@ -8,6 +9,7 @@ interface QrisDialogProps {
 }
 
 const QrisDialog: React.FC<QrisDialogProps> = ({ open, onClose, triggerRef }) => {
+  const { t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const animRef = useRef<Animation | null>(null);
@@ -84,7 +86,7 @@ const QrisDialog: React.FC<QrisDialogProps> = ({ open, onClose, triggerRef }) =>
     >
       <div className="qris-dialog-head">
         <h2 className="qris-dialog-title" id="qris-dialog-title">
-          QRIS Payment Code
+          {t.qrisTitle}
         </h2>
         <button
           ref={closeBtnRef}
@@ -93,7 +95,7 @@ const QrisDialog: React.FC<QrisDialogProps> = ({ open, onClose, triggerRef }) =>
           id="qris-close-btn"
           onClick={() => dialogRef.current?.close()}
         >
-          Close
+            {t.qrisClose}
         </button>
       </div>
       <div className="qris-dialog-body">
@@ -101,14 +103,14 @@ const QrisDialog: React.FC<QrisDialogProps> = ({ open, onClose, triggerRef }) =>
           <img
             className="qris-large-img"
             src="/donation_qris.jpeg"
-            alt="Enlarged QRIS donation QR code for Shirokun"
+            alt={t.qrisAlt}
             width={1136}
             height={1600}
             decoding="async"
           />
         )}
         <p className="qris-dialog-note">
-          Scan with any Indonesian banking or e-wallet app. Press Escape or Close to return.
+          {t.qrisNote}
         </p>
       </div>
     </dialog>

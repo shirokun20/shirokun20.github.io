@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../utils/motion';
+import { useLanguage } from '../contexts/useLanguage';
 import CvDocument from './CvDocument';
 
 interface CvDialogProps {
@@ -12,6 +13,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const CvDialog: React.FC<CvDialogProps> = ({ open, onClose, triggerRef }) => {
+  const { t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -141,7 +143,7 @@ const CvDialog: React.FC<CvDialogProps> = ({ open, onClose, triggerRef }) => {
       >
         <div className="cv-dialog-head">
           <h2 className="cv-dialog-title" id="cv-dialog-title">
-            Curriculum Vitae
+            {t.cvTitle}
           </h2>
           <div className="cv-dialog-actions">
             <a
@@ -150,7 +152,7 @@ const CvDialog: React.FC<CvDialogProps> = ({ open, onClose, triggerRef }) => {
               href="/resume.pdf"
               download
             >
-              Download CV
+              {t.cvDownload}
             </a>
             <button
               type="button"
@@ -158,7 +160,7 @@ const CvDialog: React.FC<CvDialogProps> = ({ open, onClose, triggerRef }) => {
               id="cv-print-btn"
               onClick={handlePrint}
             >
-              Print
+              {t.cvPrint}
             </button>
             <button
               ref={closeBtnRef}
@@ -167,7 +169,7 @@ const CvDialog: React.FC<CvDialogProps> = ({ open, onClose, triggerRef }) => {
               id="cv-close-btn"
               onClick={() => dialogRef.current?.close()}
             >
-              Close
+              {t.cvClose}
             </button>
           </div>
         </div>

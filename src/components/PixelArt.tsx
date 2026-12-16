@@ -1,12 +1,14 @@
 import React from 'react';
+import { useLanguage } from '../contexts/useLanguage';
 
 const PixelArt: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <svg
       className="diorama-svg"
       viewBox="0 0 160 112"
       role="img"
-      aria-label="Original pixel art illustration of a mobile app interface set against a West Java coastal skyline"
+      aria-label={t.pixelArtLabel}
       shapeRendering="crispEdges"
     >
       <rect x="0" y="76" width="160" height="16" fill="var(--horizon-far)" />

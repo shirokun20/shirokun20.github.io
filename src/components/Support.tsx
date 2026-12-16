@@ -1,7 +1,9 @@
 import React, { useCallback, useRef, useState } from 'react';
 import QrisDialog from './QrisDialog';
+import { useLanguage } from '../contexts/useLanguage';
 
 const Support: React.FC = () => {
+  const { t } = useLanguage();
   const [qrisOpen, setQrisOpen] = useState(false);
   const qrisTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -13,25 +15,25 @@ const Support: React.FC = () => {
     <section className="section" id="support" aria-labelledby="support-heading">
       <div className="container">
         <div className="section-header-line">
-          <h2 className="section-title" id="support-heading" tabIndex={-1}>
-            Support Kuron
-          </h2>
-          <p className="section-lead">
-            Community support keeps Kuron Mobile free and open source.
-          </p>
+            <h2 className="section-title" id="support-heading" tabIndex={-1}>
+              {t.supportTitle}
+            </h2>
+            <p className="section-lead">
+              {t.supportLead}
+            </p>
         </div>
 
         <div className="support-slab">
           <div>
-            <h3>Support Open Source</h3>
-            <p>Support Kuron work on Patreon or Trakteer, or open the QRIS code to scan it.</p>
+            <h3>{t.supportH3}</h3>
+            <p>{t.supportDesc}</p>
             <a
               className="editorial-link"
               href="https://www.patreon.com/cw/Kuron_Mobile"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Support on Patreon -&gt;
+              {t.supportPatreon}
             </a>
             <a
               className="editorial-link"
@@ -39,7 +41,7 @@ const Support: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Support on Trakteer -&gt;
+              {t.supportTrakteer}
             </a>
             <button
               ref={qrisTriggerRef}
@@ -48,7 +50,7 @@ const Support: React.FC = () => {
               id="qris-enlarge-btn"
               onClick={() => setQrisOpen(true)}
             >
-              Show QRIS
+              {t.supportQris}
             </button>
           </div>
         </div>

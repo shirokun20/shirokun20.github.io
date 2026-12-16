@@ -257,6 +257,52 @@ button {
   border-color: var(--border-strong);
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  margin-left: 4px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--border-strong);
+}
+
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--ink-muted);
+  border: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-toggle-btn + .lang-toggle-btn {
+  border-left: 2px solid var(--border-strong);
+}
+
+.lang-toggle-btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.lang-toggle-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .lang-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 .theme-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -396,6 +442,22 @@ button {
   .nav-mobile-actions {
     display: flex;
   }
+  .header-inner {
+    gap: 8px;
+  }
+  .nav-mobile-actions {
+    gap: 6px;
+  }
+  .lang-toggle-btn {
+    min-width: 36px;
+    padding: 0 8px;
+  }
+  .nav-mobile-actions .nav-cv {
+    padding: 0 10px;
+  }
+  .menu-toggle {
+    padding: 0 8px;
+  }
   .theme-toggle-btn {
     margin-left: 0;
     min-width: 44px;
@@ -406,6 +468,15 @@ button {
     margin-left: 0;
     padding: 0 12px;
     min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-link {
+    padding: 4px;
+  }
+  .brand-name {
+    display: none;
   }
 }
 

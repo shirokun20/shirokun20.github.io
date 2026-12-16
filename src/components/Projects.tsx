@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../contexts/useLanguage';
 
 interface CommercialProject {
   name: string;
@@ -47,38 +48,36 @@ const COMMERCIAL_PROJECTS: CommercialProject[] = [
 ];
 
 const Projects: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section className="section" id="work" aria-labelledby="work-heading">
       <div className="container">
         <div className="section-header-line">
           <h2 className="section-title" id="work-heading" tabIndex={-1}>
-            Selected Work
+            {t.workTitle}
           </h2>
           <p className="section-lead">
-            Enterprise Flutter apps in daily operation alongside open-source repositories.
+            {t.workLead}
           </p>
         </div>
 
         <article className="flagship-spread" aria-labelledby="flagship-heading">
           <div>
             <p className="flagship-meta">
-              Application Developer · PT. Prawathiya Karsa Pradiptha · Feb 2024 – Present
+              {t.workMeta}
             </p>
             <h3 className="flagship-headline" id="flagship-heading">
-              Keeping SEMA and SMART reliable in daily field operations
+              {t.workHeadline}
             </h3>
             <p className="flagship-narrative">
-              Ongoing maintenance across two production Flutter apps built for PT Sinar Mentari
-              Makmur—resolving production bugs, upgrading Flutter SDK and package dependencies,
-              improving app stability, and preserving Play Store compatibility.
+              {t.workNarrative}
             </p>
 
             <div className="product-entries">
               <div className="product-entry">
-                <h4 className="product-entry-title">SEMA — Employee Management App</h4>
+                <h4 className="product-entry-title">{t.semaName}</h4>
                 <p className="product-entry-desc">
-                  Supports employee day-to-day operations: company updates, tasks, allowances,
-                  field-collector workflows, and attendance tracking.
+                  {t.semaDesc}
                 </p>
                 <div className="product-entry-foot">
                   <span className="product-entry-stack">
@@ -90,19 +89,18 @@ const Projects: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open SEMA on Google Play -&gt;
+                    {t.semaLink}
                   </a>
                   <span className="product-entry-downloads">
-                    100+ cumulative downloads on Google Play · Dec 2026
+                    {t.semaDownloads}
                   </span>
                 </div>
               </div>
 
               <div className="product-entry product-entry--smart">
-                <h4 className="product-entry-title">SMART — Debt Collector App</h4>
+                <h4 className="product-entry-title">{t.smartName}</h4>
                 <p className="product-entry-desc">
-                  Streamlines payment collection, debt tracking, and field-collector administrative
-                  operations.
+                  {t.smartDesc}
                 </p>
                 <div className="product-entry-foot">
                   <span className="product-entry-stack">
@@ -114,10 +112,10 @@ const Projects: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open SMART on Google Play -&gt;
+                    {t.smartLink}
                   </a>
                   <span className="product-entry-downloads">
-                    50K+ cumulative downloads on Google Play · Dec 2026
+                    {t.smartDownloads}
                   </span>
                 </div>
               </div>
@@ -126,19 +124,19 @@ const Projects: React.FC = () => {
 
           <figure className="flagship-slab" aria-labelledby="gallery-heading">
             <div className="flagship-slab-bar">
-              <span id="gallery-heading">SEMA &amp; SMART · PLAY STORE GALLERY</span>
-              <span className="flagship-slab-tag">OFFICIAL</span>
+              <span id="gallery-heading">{t.galleryBar}</span>
+              <span className="flagship-slab-tag">{t.galleryTag}</span>
             </div>
             <div className="flagship-slab-body">
               <div className="gallery-app">
-                <h4 className="gallery-app-title">SEMA — Employee Management</h4>
+                <h4 className="gallery-app-title">{t.gallerySema}</h4>
                 <div className="gallery-row">
                   <a
                     className="gallery-link"
                     href="https://play.google.com/store/apps/details?id=com.pkp.ess"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Open SEMA on Google Play — leave request screenshot"
+                    aria-label={t.galSemaCuti}
                   >
                     <img
                       src="/projects/sema/screenshot-cuti.webp"
@@ -146,7 +144,7 @@ const Projects: React.FC = () => {
                       height={1080}
                       loading="lazy"
                       decoding="async"
-                      alt="SEMA app leave request screen showing annual leave balance, leave form fields and a submit button"
+                      alt={t.altCuti}
                     />
                   </a>
                   <a
@@ -154,7 +152,7 @@ const Projects: React.FC = () => {
                     href="https://play.google.com/store/apps/details?id=com.pkp.ess"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Open SEMA on Google Play — submission history screenshot"
+                    aria-label={t.galSemaRiwayat}
                   >
                     <img
                       src="/projects/sema/screenshot-riwayat.webp"
@@ -162,20 +160,20 @@ const Projects: React.FC = () => {
                       height={1080}
                       loading="lazy"
                       decoding="async"
-                      alt="SEMA app submission history screen listing leave requests with review statuses and a new submission button"
+                      alt={t.altRiwayat}
                     />
                   </a>
                 </div>
               </div>
               <div className="gallery-app">
-                <h4 className="gallery-app-title">SMART — Debt Collector</h4>
+                <h4 className="gallery-app-title">{t.gallerySmart}</h4>
                 <div className="gallery-row">
                   <a
                     className="gallery-link"
                     href="https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Open SMART on Google Play — attendance screenshot"
+                    aria-label={t.galSmartAttendance}
                   >
                     <img
                       src="/projects/smart/screenshot-attendance.webp"
@@ -183,7 +181,7 @@ const Projects: React.FC = () => {
                       height={1920}
                       loading="lazy"
                       decoding="async"
-                      alt="SMART app attendance screen showing office location, check-in time and a check-in button"
+                      alt={t.altAttendance}
                     />
                   </a>
                   <a
@@ -191,7 +189,7 @@ const Projects: React.FC = () => {
                     href="https://play.google.com/store/apps/details?id=id.pkp.smm.smm_project_mobile"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Open SMART on Google Play — attendance history screenshot"
+                    aria-label={t.galSmartHistory}
                   >
                     <img
                       src="/projects/smart/screenshot-history.webp"
@@ -199,39 +197,38 @@ const Projects: React.FC = () => {
                       height={1920}
                       loading="lazy"
                       decoding="async"
-                      alt="SMART app attendance history screen listing check-in and check-out times"
+                      alt={t.altHistory}
                     />
                   </a>
                 </div>
               </div>
             </div>
             <figcaption className="flagship-caption">
-              Official screenshots from the Google Play listings for SEMA and SMART.
+              {t.galleryCaption}
             </figcaption>
           </figure>
         </article>
 
         <article className="case-slab" aria-labelledby="case-heading">
           <h3 className="case-title" id="case-heading">
-            Maintenance case study
+            {t.caseTitle}
           </h3>
           <p className="case-lead">
-            How production issues get resolved across both apps, in the owner&apos;s words:
+            {t.caseLead}
           </p>
           <ul className="case-list">
-            <li>Analyzed production issues reported from daily field operations.</li>
-            <li>Explored potential solutions with AI assistance before changing code.</li>
+            <li>{t.case1}</li>
+            <li>{t.case2}</li>
             <li>
-              Upgraded Flutter, dependencies and release versions, then observed fewer crashes
-              across the two apps in Google Play Console.
+              {t.case3}
             </li>
           </ul>
         </article>
 
         <div className="directory-single">
-          <h3 className="directory-title">Other Client &amp; Commercial Delivery</h3>
-          <ul className="hairline-list">
-            {COMMERCIAL_PROJECTS.map((project) => (
+            <h3 className="directory-title">{t.dirCommercial}</h3>
+            <ul className="hairline-list">
+              {COMMERCIAL_PROJECTS.map((project, index) => (
               <li key={project.name} className="hairline-row">
                 <div className="hairline-row-head">
                   <span className="hairline-row-name">{project.name}</span>
@@ -248,7 +245,7 @@ const Projects: React.FC = () => {
                     <span className="hairline-row-meta">{project.meta}</span>
                   )}
                 </div>
-                <p className="hairline-row-desc">{project.description}</p>
+                  <p className="hairline-row-desc">{t.comDesc[index]}</p>
                 <span className="hairline-row-stack">{project.stack}</span>
               </li>
             ))}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../contexts/useLanguage';
 
 interface RoleEntry {
   title: string;
@@ -39,63 +40,63 @@ const ROLES: RoleEntry[] = [
 ];
 
 const About: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section className="section section--alt" id="about" aria-labelledby="about-heading">
       <div className="container">
         <div className="section-header-line">
           <h2 className="section-title" id="about-heading" tabIndex={-1}>
-            Experience &amp; Background
+            {t.aboutTitle}
           </h2>
           <p className="section-lead">
-            From PHP/Laravel/Java web engineering (2018–2021) to mobile specialization
-            (2021–present).
+            {t.aboutLead}
           </p>
         </div>
 
         <div className="about-grid">
           <div className="timeline">
-            {ROLES.map((role) => (
+            {ROLES.map((role, index) => (
               <article key={`${role.title}-${role.period}`} className="role-entry">
                 <div className="role-head">
-                  <h3 className="role-title">{role.title}</h3>
+                  <h3 className="role-title">{t.roleTitle[index]}</h3>
                   <span className="role-period">{role.period}</span>
                 </div>
                 <p className="role-org">{role.org}</p>
-                <p className="role-summary">{role.summary}</p>
+                <p className="role-summary">{t.roleSummary[index]}</p>
               </article>
             ))}
           </div>
 
-          <aside className="about-side" aria-label="Technical stack and education">
+          <aside className="about-side" aria-label={t.eduTitle}>
             <div className="side-block">
-              <h3>Technical Stack</h3>
+              <h3>{t.sideStackTitle}</h3>
               <dl className="stack-group">
-                <dt>Mobile</dt>
+                <dt>{t.stackMobile}</dt>
                 <dd>Flutter (Android &amp; iOS), Dart, Kotlin, React Native, Swift</dd>
               </dl>
               <dl className="stack-group">
-                <dt>State &amp; Networking</dt>
+                <dt>{t.stackState}</dt>
                 <dd>Bloc, GetX, RxDart, Dio, RESTful APIs, Firebase Messaging, Local Storage</dd>
               </dl>
               <dl className="stack-group">
-                <dt>Web &amp; Backend</dt>
+                <dt>{t.stackWeb}</dt>
                 <dd>PHP, Laravel Framework, Java, React, TypeScript, Git</dd>
               </dl>
             </div>
 
             <div className="side-block">
-              <h3>Education &amp; Languages</h3>
+              <h3>{t.eduTitle}</h3>
               <dl className="stack-group">
                 <dt>2019 – 2023 · STMIK DCI</dt>
-                <dd>Bachelor&apos;s Degree in Computer Engineering</dd>
+                <dd>{t.eduDegree1}</dd>
               </dl>
               <dl className="stack-group">
                 <dt>2014 – 2017 · SMK Terpadu Al-Ittihad</dt>
-                <dd>Software Engineering (RPL)</dd>
+                <dd>{t.eduDegree2}</dd>
               </dl>
               <dl className="stack-group">
-                <dt>Languages</dt>
-                <dd>Indonesian (Native), English (Professional Working Proficiency)</dd>
+                <dt>{t.eduLang}</dt>
+                <dd>{t.langLine}</dd>
               </dl>
             </div>
           </aside>

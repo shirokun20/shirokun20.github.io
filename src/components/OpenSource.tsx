@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../contexts/useLanguage';
 
 interface OpenSourceProject {
   name: string;
@@ -42,21 +43,22 @@ const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
 ];
 
 const OpenSource: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section className="section" id="open-source" aria-labelledby="open-source-heading">
       <div className="container">
         <div className="section-header-line">
           <h2 className="section-title" id="open-source-heading" tabIndex={-1}>
-            Open Source &amp; Public GitHub
+            {t.osTitle}
           </h2>
           <p className="section-lead">
-            Public repositories maintained alongside commercial delivery.
+            {t.osLead}
           </p>
         </div>
 
         <div className="directory-single">
           <ul className="hairline-list">
-            {OPEN_SOURCE_PROJECTS.map((project) => (
+            {OPEN_SOURCE_PROJECTS.map((project, index) => (
               <li key={project.name} className="hairline-row">
                 <div className="hairline-row-head">
                   <span className="hairline-row-name">{project.name}</span>
@@ -69,14 +71,14 @@ const OpenSource: React.FC = () => {
                     {project.linkLabel}
                   </a>
                 </div>
-                <p className="hairline-row-desc">{project.description}</p>
+                <p className="hairline-row-desc">{t.osDesc[index]}</p>
                 <span className="hairline-row-stack">{project.stack}</span>
               </li>
             ))}
           </ul>
 
           <p className="supporting-links">
-            Additional public repositories:{' '}
+            {t.osMoreBefore}{' '}
             <a
               href="https://github.com/shirokun20/kuron-extensions"
               target="_blank"
@@ -84,7 +86,7 @@ const OpenSource: React.FC = () => {
             >
               kuron-extensions
             </a>{' '}
-            and{' '}
+            {t.osMoreAnd}{' '}
             <a
               href="https://github.com/shirokun20/kuron-design-figcraft"
               target="_blank"
@@ -93,7 +95,7 @@ const OpenSource: React.FC = () => {
               kuron-design-figcraft
             </a>
             .
-          </p>
+            </p>
         </div>
       </div>
     </section>

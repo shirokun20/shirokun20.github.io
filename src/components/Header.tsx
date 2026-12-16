@@ -1,22 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import ThemeToggle from './ThemeToggle';
+import LanguageToggle from './LanguageToggle';
+import { useLanguage } from '../contexts/useLanguage';
 import { navigateToSection, prefersReducedMotion, trackTransientAnimation } from '../utils/motion';
 
 interface HeaderProps {
   onOpenCv: (trigger: HTMLElement | null) => void;
 }
 
-const NAV_ITEMS = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#open-source', label: 'Open Source' },
-  { href: '#contact', label: 'Contact' },
-] as const;
-
-const NAV_HREFS = new Set<string>(NAV_ITEMS.map((item) => item.href));
+const NAV_HREFS: Record<string, true> = {
+  '#work': true,
+  '#about': true,
+  '#open-source': true,
+  '#contact': true,
+};
 
 const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
+  const { t } = useLanguage();
+  const NAV_ITEMS = [
+    { href: '#work', label: t.navWork },
+    { href: '#about', label: t.navAbout },
+    { href: '#open-source', label: t.navOpenSource },
+    { href: '#contact', label: t.navContact },
+  ] as const;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
@@ -58,7 +65,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
 
     // Deep links: landing directly on a section hash must honor the sticky
     // header offset, so route them through the same navigation helper.
-    if (typeof window.location.hash === 'string' && NAV_HREFS.has(window.location.hash)) {
+    if (typeof window.location.hash === 'string' && NAV_HREFS[window.location.hash]) {
       const hash = window.location.hash;
       requestAnimationFrame(() => {
         if (window.location.hash === hash) {
@@ -69,7 +76,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
 
     const onHashChange = () => {
       const hash = window.location.hash;
-      if (NAV_HREFS.has(hash)) {
+      if (NAV_HREFS[hash]) {
         navigateToSection(hash, prefersReducedMotion());
       }
     };
@@ -77,9 +84,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
 
     // Scroll-spy: mark the section currently crossing the viewport band so
     // keyboard, mouse and touch users all see the same active nav item.
-    const spyTargets = NAV_ITEMS.map((item) =>
-      document.getElementById(item.href.slice(1))
-    ).filter((el): el is HTMLElement => el !== null);
+    const spyTargets = Object.keys(NAV_HREFS)
+      .map((href) => document.getElementById(href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
     if ('IntersectionObserver' in window && spyTargets.length > 0) {
       const spy = new IntersectionObserver(
         (entries) => {
@@ -154,7 +161,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to main content
+        {t.skipLink}
       </a>
 
       <header className="site-header">
@@ -162,7 +169,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
           <a
             className="brand-link"
             href="#hero"
-            aria-label="Shirokun home"
+            aria-label={t.brandHome}
             onClick={(e) => handleSectionLinkClick(e, '#hero')}
           >
             <svg
@@ -183,7 +190,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
             <span className="brand-name">Shirokun</span>
           </a>
 
-          <nav className="nav-desktop" aria-label="Primary navigation">
+          <nav className="nav-desktop" aria-label={t.primaryNav}>
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -197,6 +204,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
               </a>
             ))}
             <ThemeToggle />
+            <LanguageToggle />
             <button
               type="button"
               className="nav-cv"
@@ -209,6 +217,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
 
           <div className="nav-mobile-actions">
             <ThemeToggle />
+            <LanguageToggle />
             <button
               type="button"
               className="nav-cv"
@@ -226,7 +235,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
               aria-controls="mobile-nav"
               onClick={handleToggleMenu}
             >
-              {mobileMenuOpen ? 'Close' : 'Menu'}
+              {mobileMenuOpen ? t.closeMenu : t.menu}
             </button>
           </div>
         </div>
@@ -235,7 +244,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
           ref={mobileNavRef}
           className={`mobile-drawer${mobileMenuOpen ? ' is-open' : ''}`}
           id="mobile-nav"
-          aria-label="Mobile navigation"
+          aria-label={t.mobileNav}
         >
           <ul className="mobile-nav-list">
             {NAV_ITEMS.map((item) => (
@@ -251,17 +260,17 @@ const Header: React.FC<HeaderProps> = ({ onOpenCv }) => {
               </li>
             ))}
             <li>
-              <button
-                type="button"
-                className="mobile-drawer-cv-btn"
-                id="mobile-drawer-cv-btn"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCv(mobileMenuBtnRef.current);
-                }}
-              >
-                View CV <span>CV</span>
-              </button>
+                <button
+                  type="button"
+                  className="mobile-drawer-cv-btn"
+                  id="mobile-drawer-cv-btn"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenCv(mobileMenuBtnRef.current);
+                  }}
+                >
+                  {t.viewCv} <span>CV</span>
+                </button>
             </li>
           </ul>
         </nav>

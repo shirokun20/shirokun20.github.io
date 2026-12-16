@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ThemeProvider } from './contexts/ThemeProvider';
+import { LanguageProvider } from './contexts/LanguageProvider';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -121,6 +122,7 @@ function App() {
 
   return (
     <ThemeProvider>
+      <LanguageProvider>
       <Header onOpenCv={handleOpenCv} />
       <main id="main-content" tabIndex={-1}>
         <Hero onOpenCv={handleOpenCv} />
@@ -133,6 +135,7 @@ function App() {
       <Footer />
       <BackToTop />
       <CvDialog open={cvOpen} onClose={handleCloseCv} triggerRef={cvTriggerRef} />
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

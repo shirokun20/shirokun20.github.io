@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import Clouds from './Clouds';
 import PixelArt from './PixelArt';
+import { useLanguage } from '../contexts/useLanguage';
 import { navigateToSection, trackTransientAnimation } from '../utils/motion';
 
 const CLOUD_SPECS = [
@@ -16,6 +17,7 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
+  const { t } = useLanguage();
   const heroRef = useRef<HTMLElement>(null);
   const dioramaRef = useRef<HTMLDivElement>(null);
   const workCtaRef = useRef<HTMLAnchorElement>(null);
@@ -355,18 +357,16 @@ const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="hero-eyebrow" data-entrance>
-              West Java, Indonesia · Open to Remote &amp; Freelance
+              {t.heroEyebrow}
             </p>
             <h1 className="hero-title" id="hero-heading" tabIndex={-1} data-entrance>
               Muhammad Khoirul Anam <span className="hero-alias">/ Shirokun</span>
             </h1>
             <p className="hero-role" data-entrance>
-              Flutter &amp; Mobile App Developer
+              {t.heroRole}
             </p>
             <p className="hero-summary" data-entrance>
-              I maintain two enterprise Flutter apps, SEMA and SMART, fixing production issues
-              and upgrading Flutter and its dependencies. 8+ years in software development
-              (since 2018) and 5+ years specializing in mobile apps (since 2021).
+              {t.heroSummary}
             </p>
             <div className="hero-actions" data-entrance>
               <span className="sakuga-btn-wrap" id="sakuga-work-wrap">
@@ -490,7 +490,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
                     }
                   }}
                 >
-                  <span>View Work</span>
+                  <span>{t.heroViewWork}</span>
                   <span aria-hidden="true">-&gt;</span>
                 </a>
               </span>
@@ -501,7 +501,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
                 id="hero-cv-btn"
                 onClick={(e) => onOpenCv(e.currentTarget)}
               >
-                <span>View CV</span>
+                <span>{t.viewCv}</span>
               </button>
             </div>
           </div>

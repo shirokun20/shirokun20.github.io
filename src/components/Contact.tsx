@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { CV_DATA } from '../data/cv';
+import { useLanguage } from '../contexts/useLanguage';
 
 interface ContactProps {
   onOpenCv: (trigger: HTMLElement | null) => void;
@@ -9,34 +10,34 @@ const EMAIL_HREF = CV_DATA.contactLinks.find((l) => l.href.startsWith('mailto:')
 const EMAIL_ADDRESS = EMAIL_HREF.replace(/^mailto:/, '');
 
 const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
+  const { t } = useLanguage();
   const [copyStatus, setCopyStatus] = useState('');
 
   const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(EMAIL_ADDRESS);
-      setCopyStatus('Email address copied to clipboard.');
+      setCopyStatus(t.contactCopyOk);
     } catch {
-      setCopyStatus('Copy unavailable — select the email address above to copy it manually.');
+      setCopyStatus(t.contactCopyFail);
     }
-  }, []);
+  }, [t]);
 
   return (
     <section className="section" id="contact" aria-labelledby="contact-heading">
       <div className="container">
         <div className="section-header-line">
-          <h2 className="section-title" id="contact-heading" tabIndex={-1}>
-            Contact &amp; CV
-          </h2>
-          <p className="section-lead">
-            Based in West Java, Indonesia · Available for remote roles, freelance builds, and
-            Flutter maintenance.
-          </p>
+            <h2 className="section-title" id="contact-heading" tabIndex={-1}>
+              {t.contactTitle}
+            </h2>
+            <p className="section-lead">
+              {t.contactLead}
+            </p>
         </div>
 
         <div className="contact-grid">
           <div className="contact-directory">
             <a className="contact-row" href={EMAIL_HREF}>
-              <span className="contact-k">Email</span>
+              <span className="contact-k">{t.contactEmail}</span>
               <span className="contact-v">{EMAIL_ADDRESS}</span>
             </a>
             <div className="contact-row">
@@ -46,7 +47,7 @@ const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
                 id="contact-copy-email"
                 onClick={handleCopyEmail}
               >
-                Copy email
+                {t.contactCopy}
               </button>
               <span className="contact-copy-status" id="contact-copy-status" role="status" aria-live="polite">
                 {copyStatus}
@@ -76,12 +77,12 @@ const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
               id="contact-cv-btn"
               onClick={(e) => onOpenCv(e.currentTarget)}
             >
-              <span className="contact-k">Curriculum Vitae</span>
-              <span className="contact-v">View &amp; Print CV</span>
+              <span className="contact-k">{t.contactCv}</span>
+              <span className="contact-v">{t.contactCvAction}</span>
             </button>
             <a className="contact-row" id="contact-download-cv" href="/resume.pdf" download>
-              <span className="contact-k">CV File</span>
-              <span className="contact-v">Download CV</span>
+              <span className="contact-k">{t.contactCvFile}</span>
+              <span className="contact-v">{t.contactCvDownload}</span>
             </a>
           </div>
         </div>
