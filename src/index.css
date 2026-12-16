@@ -1179,54 +1179,55 @@ button {
   text-underline-offset: 4px;
 }
 
+.contact-copy-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--border-strong);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.contact-copy-btn:hover {
+  background: var(--surface-muted);
+}
+
+.contact-copy-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
 .support-slab {
   background: var(--surface);
   border: 2px solid var(--border-strong);
   box-shadow: var(--slab-shadow);
   padding: 18px;
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
 }
 
-.qris-trigger {
+.qris-text-trigger {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 4px;
-  background: #ffffff;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  background: var(--surface);
+  color: var(--ink);
   border: 2px solid var(--border-strong);
   box-shadow: 2px 2px 0 var(--border-strong);
-  cursor: pointer;
-  transition: transform 110ms ease, box-shadow 110ms ease;
-}
-
-.qris-trigger:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--pixel-shadow);
-}
-
-.qris-trigger:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--border-strong);
-}
-
-.qris-img {
-  width: 108px;
-  height: 108px;
-  display: block;
-  object-fit: contain;
-  background: #ffffff;
-}
-
-.qris-hint {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: #141a26;
-  padding-bottom: 2px;
+  cursor: pointer;
+}
+
+.qris-text-trigger:hover {
+  background: var(--surface-muted);
 }
 
 /* Responsive Native QRIS Dialog */
@@ -1325,12 +1326,6 @@ button {
   }
 }
 
-@media (max-width: 480px) {
-  .support-slab {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* =====================================================================
    FOOTER
    ===================================================================== */
@@ -1397,6 +1392,12 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+a.cv-print-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .cv-print-btn,

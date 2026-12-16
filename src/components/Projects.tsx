@@ -55,8 +55,8 @@ const COMMERCIAL_PROJECTS: CommercialProject[] = [
 const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
   {
     name: 'Kuron Mobile',
-    href: 'https://github.com/shirokun20/nhasixapp/tree/master',
-    linkLabel: 'shirokun20/nhasixapp ->',
+    href: 'https://github.com/shirokun20/kuron-mobile',
+    linkLabel: 'shirokun20/kuron-mobile ->',
     description:
       'Multi-source manga reader built with Flutter and Dart for cross-platform mobile devices.',
     stack: 'Flutter · Dart · Mobile Architecture',

@@ -1,16 +1,23 @@
-import React, { useCallback, useRef, useState } from 'react';
-import QrisDialog from './QrisDialog';
+import React, { useCallback, useState } from 'react';
+import { CV_DATA } from '../data/cv';
 
 interface ContactProps {
   onOpenCv: (trigger: HTMLElement | null) => void;
 }
 
-const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
-  const [qrisOpen, setQrisOpen] = useState(false);
-  const qrisTriggerRef = useRef<HTMLButtonElement>(null);
+const EMAIL_HREF = CV_DATA.contactLinks.find((l) => l.href.startsWith('mailto:'))?.href ?? 'mailto:khoirul.20998@gmail.com';
+const EMAIL_ADDRESS = EMAIL_HREF.replace(/^mailto:/, '');
 
-  const handleCloseQris = useCallback(() => {
-    setQrisOpen(false);
+const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
+  const [copyStatus, setCopyStatus] = useState('');
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      setCopyStatus('Email address copied to clipboard.');
+    } catch {
+      setCopyStatus('Copy unavailable — select the email address above to copy it manually.');
+    }
   }, []);
 
   return (
@@ -28,10 +35,23 @@ const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
 
         <div className="contact-grid">
           <div className="contact-directory">
-            <a className="contact-row" href="mailto:khoirul.20998@gmail.com">
+            <a className="contact-row" href={EMAIL_HREF}>
               <span className="contact-k">Email</span>
-              <span className="contact-v">khoirul.20998@gmail.com</span>
+              <span className="contact-v">{EMAIL_ADDRESS}</span>
             </a>
+            <div className="contact-row">
+              <button
+                type="button"
+                className="contact-copy-btn"
+                id="contact-copy-email"
+                onClick={handleCopyEmail}
+              >
+                Copy email
+              </button>
+              <span className="contact-copy-status" id="contact-copy-status" role="status" aria-live="polite">
+                {copyStatus}
+              </span>
+            </div>
             <a
               className="contact-row"
               href="https://www.linkedin.com/in/asix20998"
@@ -59,51 +79,13 @@ const Contact: React.FC<ContactProps> = ({ onOpenCv }) => {
               <span className="contact-k">Curriculum Vitae</span>
               <span className="contact-v">View &amp; Print CV</span>
             </button>
-          </div>
-
-          <div className="support-slab">
-            <button
-              ref={qrisTriggerRef}
-              type="button"
-              className="qris-trigger"
-              id="qris-enlarge-btn"
-              aria-label="Enlarge QRIS code"
-              onClick={() => setQrisOpen(true)}
-            >
-              <img
-                className="qris-img"
-                src="/donation_qris.jpeg"
-                alt="QRIS donation QR code for Shirokun"
-              />
-              <span className="qris-hint" aria-hidden="true">
-                Enlarge QRIS
-              </span>
-            </button>
-            <div>
-              <h3>Support Open Source</h3>
-              <p>Tap or click the QRIS code to enlarge, or support Kuron work on Patreon or Trakteer.</p>
-              <a
-                className="editorial-link"
-                href="https://www.patreon.com/cw/Kuron_Mobile"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Support on Patreon -&gt;
-              </a>
-              <a
-                className="editorial-link"
-                href="https://trakteer.id/shirokun20"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Support on Trakteer -&gt;
-              </a>
-            </div>
+            <a className="contact-row" id="contact-download-cv" href="/resume.pdf" download>
+              <span className="contact-k">CV File</span>
+              <span className="contact-v">Download CV</span>
+            </a>
           </div>
         </div>
       </div>
-
-      <QrisDialog open={qrisOpen} onClose={handleCloseQris} triggerRef={qrisTriggerRef} />
     </section>
   );
 };

@@ -202,8 +202,8 @@ export const CV_DATA: CvData = {
       stack: 'Flutter · Dart · Mobile Architecture',
       links: [
         {
-          label: 'github.com/shirokun20/Kuron-Mobile',
-          href: 'https://github.com/shirokun20/Kuron-Mobile',
+          label: 'github.com/shirokun20/kuron-mobile',
+          href: 'https://github.com/shirokun20/kuron-mobile',
         },
       ],
     },

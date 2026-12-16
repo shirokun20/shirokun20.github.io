@@ -19,7 +19,7 @@ A modern, professional portfolio website built with React, TypeScript, and Tailw
 
 ## 📂 Featured Projects
 
-- [Kuron Mobile App](https://github.com/shirokun20/nhasixapp/tree/master) - Mobile application built with Flutter
+- [Kuron Mobile App](https://github.com/shirokun20/kuron-mobile) - Mobile application built with Flutter
 - [Komiktap Web Shop](https://github.com/shirokun20/komiktap-web) - E-commerce platform for comics
 - [Quiz App](https://github.com/shirokun20/asix-quiz-app) - Interactive quiz application
 - [Digital Jukir](https://github.com/shirokun20/jukir_a6) - Digital parking attendant system

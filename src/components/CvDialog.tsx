@@ -144,6 +144,14 @@ const CvDialog: React.FC<CvDialogProps> = ({ open, onClose, triggerRef }) => {
             Curriculum Vitae
           </h2>
           <div className="cv-dialog-actions">
+            <a
+              className="cv-print-btn"
+              id="cv-download-btn"
+              href="/resume.pdf"
+              download
+            >
+              Download CV
+            </a>
             <button
               type="button"
               className="cv-print-btn"

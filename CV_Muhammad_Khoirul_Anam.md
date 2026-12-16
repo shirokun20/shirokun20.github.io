@@ -40,7 +40,7 @@ Software developer with 8+ years of experience, including 5+ years in mobile dev
 
 **KomikTap Web** — Open-source digital comic web platform. [github.com/shirokun20/komiktap-web](https://github.com/shirokun20/komiktap-web)
 
-**Kuron Mobile** — Open-source Flutter manga reader. [github.com/shirokun20/Kuron-Mobile](https://github.com/shirokun20/Kuron-Mobile)
+**Kuron Mobile** — Open-source Flutter manga reader. [github.com/shirokun20/kuron-mobile](https://github.com/shirokun20/kuron-mobile)
 
 **Kuron Security** — Open-source AI coding agent security auditing. [github.com/shirokun20/Kuron-Security](https://github.com/shirokun20/Kuron-Security)
 
