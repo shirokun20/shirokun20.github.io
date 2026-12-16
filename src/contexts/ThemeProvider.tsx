@@ -4,16 +4,37 @@ import { ThemeContext } from './ThemeContext';
 
 type Theme = 'light' | 'dark';
 
-function getInitialTheme(): Theme {
-  if (typeof window !== 'undefined') {
-    const urlPalette = new URLSearchParams(window.location.search).get('palette');
-    if (urlPalette === 'cartridge') return 'dark';
-    if (urlPalette === 'overworld') return 'light';
+/* Reading storage can throw in private modes or when a policy blocks it. */
+function readStoredTheme(): string | null {
+  try {
+    return window.localStorage.getItem('theme');
+  } catch {
+    return null;
+  }
+}
 
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      return savedTheme;
-    }
+function storeTheme(theme: Theme): void {
+  try {
+    window.localStorage.setItem('theme', theme);
+  } catch {
+    // The palette still switches in memory when storage is unavailable.
+  }
+}
+
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light';
+
+  const urlPalette = new URLSearchParams(window.location.search).get('palette');
+  if (urlPalette === 'cartridge') return 'dark';
+  if (urlPalette === 'overworld') return 'light';
+
+  const savedTheme = readStoredTheme();
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    return savedTheme;
+  }
+
+  if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
   }
   return 'light';
 }
@@ -45,7 +66,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const toggleTheme = () => {
     setTheme((prevTheme) => {
       const nextTheme: Theme = prevTheme === 'light' ? 'dark' : 'light';
-      localStorage.setItem('theme', nextTheme);
+      storeTheme(nextTheme);
       return nextTheme;
     });
   };
